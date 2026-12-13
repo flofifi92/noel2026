@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOËL 2026 — CHEZ TICKETTE | Édition Spéciale en Direct</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canal-black: #0f1713;
+      --canal-dark: #14281e;
+      --canal-red: #dc2626;
+      --pine-dark: #14532d;
+      --pine-main: #166534;
+      --pine-light: #15803d;
+      --pine-soft: #dcfce7;
+      --xmas-gold: #eab308;
+      --cream-bg: #f6faf6;
+    }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--cream-bg);
+      color: #13221a;
+      overflow-x: hidden;
+      padding-bottom: 24px;
+    }
+
+    .font-editorial {
+      font-family: 'Fredoka', 'Nunito', ui-rounded, sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    /* Pastille EN DIRECT */
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+    .live-dot {
+      animation: livePulse 1.4s infinite ease-in-out;
+    }
+
+    /* Guirlande lumineuse scintillante */
+    @keyframes bulbGlowA {
+      0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px currentColor); transform: scale(1.06); }
+      50% { opacity: 0.45; filter: none; transform: scale(0.95); }
+    }
+    @keyframes bulbGlowB {
+      0%, 100% { opacity: 0.45; filter: none; transform: scale(0.95); }
+      50% { opacity: 1; filter: drop-shadow(0 0 6px currentColor); transform: scale(1.06); }
+    }
+    .bulb-a { animation: bulbGlowA 2s infinite ease-in-out; transform-origin: center; }
+    .bulb-b { animation: bulbGlowB 2s infinite ease-in-out; transform-origin: center; }
+
+    /* Scintillement doux des étoiles */
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.95; transform: scale(1) rotate(0deg); }
+      50% { opacity: 0.4; transform: scale(0.85) rotate(8deg); }
+    }
+    .star-twinkle { animation: starTwinkle 3.2s infinite ease-in-out; transform-origin: center; }
+    .star-twinkle-delay { animation: starTwinkle 3.8s infinite ease-in-out 1.2s; transform-origin: center; }
+
+    /* Cartes éditoriales */
+    .tv-card {
+      background: #ffffff;
+      border: 1.5px solid #d1e3d6;
+      box-shadow: 0 8px 26px -4px rgba(20, 83, 45, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .tv-card:hover {
+      box-shadow: 0 14px 32px -4px rgba(20, 83, 45, 0.14);
+    }
+
+    /* Motif flocons & mire TV subtil */
+    .tv-pattern {
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.14) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(234, 179, 8, 0.16) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    /* Cadre Polaroid / Plateau TV */
+    .polaroid-frame {
+      background: #fff;
+      padding: 12px 12px 24px 12px;
+      border: 1.5px solid #cfe3d5;
+      box-shadow: 0 10px 25px -5px rgba(20, 83, 45, 0.12);
+      transition: transform 0.25s ease;
+    }
+    .polaroid-frame:hover {
+      transform: translateY(-4px) rotate(0deg) !important;
+    }
+
+    /* Scrollbar propre */
+    .nice-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+    .nice-scroll::-webkit-scrollbar-track { background: #e8f3eb; border-radius: 999px; }
+    .nice-scroll::-webkit-scrollbar-thumb { background: #9bc2a8; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ======================================================================= -->
+  <!-- 1. EN-TÊTE ÉDITORIAL & CANAL+ EN DIRECT + DÉCORS DE NOËL                -->
+  <!-- ======================================================================= -->
+  <header class="bg-gradient-to-br from-[#0c1d15] via-[#14532d] to-[#0f291c] text-white border-b-4 border-[#eab308] relative overflow-hidden">
+    <div class="tv-pattern absolute inset-0 pointer-events-none"></div>
+
+    <!-- Guirlande lumineuse SVG en haut -->
+    <div class="w-full overflow-hidden pointer-events-none relative z-20 -mb-2">
+      <svg viewBox="0 0 1200 44" preserveAspectRatio="none" class="w-full h-9 sm:h-11">
+        <path d="M0,4 Q150,34 300,6 T600,6 T900,6 T1200,4" fill="none" stroke="#0a1610" stroke-width="3" />
+        <g class="bulb-a" style="color:#ef4444"><circle cx="75" cy="17" r="5.5" fill="#ef4444"/><rect x="72.5" y="9" width="5" height="4" rx="1" fill="#1f2937"/></g>
+        <g class="bulb-b" style="color:#facc15"><circle cx="150" cy="21" r="5.5" fill="#facc15"/><rect x="147.5" y="13" width="5" height="4" rx="1" fill="#1f2937"/></g>
+        <g class="bulb-a" style="color:#4ade80"><circle cx="225" cy="16" r="5.5" fill="#4ade80"/><rect x="222.5" y="8" width="5" height="4" rx="1" fill="#1f2937"/></g>
+        <g class="bulb-b" style="color:#ffffff"><circle cx="300" cy="8" r="5" fill="#ffffff"/><rect x="297.5" y="1" width="5" height="4" rx="1" fill="#1f2937"/></g>
+        <g class="bulb-a" style="color:#facc15"><circle cx="375" cy="16" r="5.5" fill="#facc15"/><rect x="372.5" y="8" width="5" height="4" rx="1" fill="#1f2937"/></g>
+        <g class="bulb-b" style="color:#ef4444"><circle cx="450" cy="21" r="5.5" fill="#ef4444"/><rect x="447.5" y="13" width="5" height="4" rx="1" fill="#1f2937"/></g>
+        <g class="bulb-a" style="color:#38bdf8"><circle cx="525" cy="16" r="5.5" fill="#38bdf8"/><rect x="522.5" y="8" width="5" height="4" rx="1" fill="#1f2937"/></g>
+        <g class="bulb-b" style="color:#4ade80"><circle cx="600" cy="8" r="5" fill="#4ade80"/><rect x="597.5" y="1" width="5" height="4" rx="1" fill="#1f2937"/></g>
+        <g class="bulb-a" style="color:#ef4444"><circle cx="675" cy="16" r="5.5" fill="#ef4444"/><rect x="672.5" y="8" width="5" height="4" rx="1" fill="#1f2937"/></g>
+        <g class="bulb-b" style="color:#facc15"><circle cx="750" cy="21" r="5.5" fill="#facc15"/><rect x="747.5" y="13" width="5" height="4" rx="1" fill="#1f2937"/></g>
+        <g class="bulb-a" style="color:#4ade80"><circle cx="825" cy="16" r="5.5" fill="#4ade80"/><rect x="822.5" y="8" width="5" height="4" rx="1" fill="#1f2937"/></g>
+        <g class="bulb-b" style="color:#ef4444"><circle cx="900" cy="8" r="5" fill="#ef4444"/><rect x="897.5" y="1" width="5" height="4" rx="1" fill="#1f2937"/></g>
+        <g class="bulb-a" style="color:#facc15"><circle cx="975" cy="16" r="5.5" fill="#facc15"/><rect x="972.5" y="8" width="5" height="4" rx="1" fill="#1f2937"/></g>
+        <g class="bulb-b" style="color:#38bdf8"><circle cx="1050" cy="21" r="5.5" fill="#38bdf8"/><rect x="1047.5" y="13" width="5" height="4" rx="1" fill="#1f2937"/></g>
+        <g class="bulb-a" style="color:#4ade80"><circle cx="1125" cy="16" r="5.5" fill="#4ade80"/><rect x="1122.5" y="8" width="5" height="4" rx="1" fill="#1f2937"/></g>
+      </svg>
+    </div>
+
+    <!-- Barre supérieure antenne -->
+    <div class="border-b border-emerald-900/80 bg-black/35 backdrop-blur-sm relative z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="bg-white text-[#0f1713] font-black tracking-tight uppercase px-3 py-1 text-xs sm:text-sm rounded-lg shadow">
+            NOËL 2026 — CHEZ TICKETTE
+          </span>
+          <span class="inline-flex items-center gap-1.5 bg-[#dc2626] text-white font-extrabold text-[11px] uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-white live-dot"></span>
+            EN DIRECT • 24–27 DÉC. 2026
+          </span>
+        </div>
+
+        <!-- Boutons Jingle & Gestion des données -->
+        <div class="flex items-center gap-2">
+          <button onclick="playCanalJingle()" class="bg-[#0f1713]/90 hover:bg-black text-[#facc15] border border-[#eab308]/50 text-xs font-extrabold px-3.5 py-1.5 rounded-full transition flex items-center gap-1.5 shadow-sm" title="Lancer le jingle d'ouverture d'antenne">
+            <span>🎺</span>
+            <span>Jingle Antenne</span>
+          </button>
+          <button onclick="openDataModal()" class="bg-emerald-950/90 hover:bg-emerald-900 text-emerald-100 border border-emerald-700/70 text-xs font-bold px-3.5 py-1.5 rounded-full transition flex items-center gap-1.5 shadow-sm">
+            <span>💾</span>
+            <span class="hidden sm:inline">Partager / Sauvegarder</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Principal avec illustrations festives SVG -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9 relative z-10">
+      <!-- Étoiles scintillantes décoratives -->
+      <svg class="hidden md:block absolute top-4 right-1/4 w-7 h-7 text-[#facc15] star-twinkle pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4-6.2-4.5h7.6z"/>
+      </svg>
+      <svg class="hidden md:block absolute bottom-6 left-1/2 w-5 h-5 text-emerald-300 star-twinkle-delay pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4-6.2-4.5h7.6z"/>
+      </svg>
+
+      <div class="max-w-4xl mx-auto">
+        <div class="space-y-4">
+          <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#facc15] bg-black/25 px-3 py-1 rounded-full border border-emerald-700/50">
+            <span>🎄 Édition Spéciale Famille</span>
+            <span>•</span>
+            <span>Régie Centrale</span>
+          </div>
+
+          <div class="flex items-center gap-3 sm:gap-4">
+            <!-- Sapin de Noël décoré SVG -->
+            <svg class="w-12 h-14 sm:w-14 sm:h-16 shrink-0 drop-shadow-md" viewBox="0 0 64 76" fill="none">
+              <rect x="27" y="60" width="10" height="12" rx="2" fill="#78350f"/>
+              <path d="M32 8L12 32H22L10 48H20L8 62H56L44 48H54L42 32H52L32 8Z" fill="#22c55e" stroke="#14532d" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M32 8L18 32H32V8Z" fill="#4ade80" opacity="0.45"/>
+              <path d="M32 1L34.2 6.2L39.8 6.7L35.5 10.4L36.8 15.8L32 12.9L27.2 15.8L28.5 10.4L24.2 6.7L29.8 6.2L32 1Z" fill="#facc15"/>
+              <circle cx="26" cy="27" r="2.8" fill="#ef4444"/>
+              <circle cx="38" cy="36" r="2.8" fill="#facc15"/>
+              <circle cx="22" cy="44" r="3" fill="#38bdf8"/>
+              <circle cx="34" cy="52" r="3" fill="#ef4444"/>
+              <circle cx="44" cy="55" r="2.6" fill="#facc15"/>
+            </svg>
+
+            <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-none">
+              Noël 2026 <span class="text-[#facc15]">chez</span> Tickette
+            </h1>
+          </div>
+
+          <p class="text-emerald-50/90 text-sm sm:text-base max-w-2xl leading-relaxed font-medium">
+            Bienvenue sur la chaîne officielle des fêtes ! Consultez la grille des présences, répartissez les bons petits plats en cuisine, gérez la hotte sans spoiler et partagez les meilleurs souvenirs de famille.
+          </p>
+
+          <!-- Compteur avant le Réveillon + Illustration Renne -->
+          <div class="pt-1 flex flex-wrap items-center gap-4">
+            <div id="countdown-card" class="bg-[#0c1b13]/90 border border-emerald-700/70 rounded-3xl p-4 shadow-xl">
+              <div id="countdown-label" class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300 mb-2 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#ef4444] live-dot"></span>
+                <span>Compte à rebours — Réveillon du 24 Déc. (19h00)</span>
+              </div>
+              <div id="countdown-digits" class="grid grid-cols-4 gap-2.5 text-center">
+                <div class="bg-[#14281e] px-3 py-2 rounded-2xl border border-emerald-800/80 min-w-[62px]">
+                  <div id="cd-days" class="font-editorial text-xl sm:text-2xl font-bold text-white">--</div>
+                  <div class="text-[10px] font-bold uppercase text-emerald-300">Jours</div>
+                </div>
+                <div class="bg-[#14281e] px-3 py-2 rounded-2xl border border-emerald-800/80 min-w-[62px]">
+                  <div id="cd-hours" class="font-editorial text-xl sm:text-2xl font-bold text-white">--</div>
+                  <div class="text-[10px] font-bold uppercase text-emerald-300">Heures</div>
+                </div>
+                <div class="bg-[#14281e] px-3 py-2 rounded-2xl border border-emerald-800/80 min-w-[62px]">
+                  <div id="cd-mins" class="font-editorial text-xl sm:text-2xl font-bold text-white">--</div>
+                  <div class="text-[10px] font-bold uppercase text-emerald-300">Min</div>
+                </div>
+                <div class="bg-[#14281e] px-3 py-2 rounded-2xl border border-emerald-800/80 min-w-[62px]">
+                  <div id="cd-secs" class="font-editorial text-xl sm:text-2xl font-bold text-[#facc15]">--</div>
+                  <div class="text-[10px] font-bold uppercase text-emerald-300">Sec</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Badge Renne de Noël SVG -->
+            <div class="hidden sm:flex items-center gap-3 bg-emerald-950/75 border border-emerald-700/60 rounded-3xl px-4 py-3 shadow-lg">
+              <svg class="w-12 h-12 shrink-0" viewBox="0 0 64 64" fill="none">
+                <path d="M22 22C18 14 14 10 12 6M17 14L12 15M19 17L23 12" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M42 22C46 14 50 10 52 6M47 14L52 15M45 17L41 12" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
+                <ellipse cx="17" cy="26" rx="5" ry="3" transform="rotate(-25 17 26)" fill="#b45309"/>
+                <ellipse cx="47" cy="26" rx="5" ry="3" transform="rotate(25 47 26)" fill="#b45309"/>
+                <path d="M20 26C20 19 44 19 44 26L41 46C40 52 24 52 23 46L20 26Z" fill="#d97706"/>
+                <ellipse cx="32" cy="43" rx="9" ry="7" fill="#fef3c7"/>
+                <circle cx="26" cy="31" r="2.2" fill="#111827"/>
+                <circle cx="38" cy="31" r="2.2" fill="#111827"/>
+                <circle cx="32" cy="40" r="4" fill="#ef4444"/>
+                <circle cx="30.8" cy="38.8" r="1.2" fill="#ffffff"/>
+                <path d="M22 50Q32 54 42 50L44 56Q32 60 20 56Z" fill="#16a34a"/>
+              </svg>
+              <div>
+                <div class="text-[10px] font-black uppercase tracking-wider text-[#facc15]">Équipe du Pôle Nord</div>
+                <div class="font-editorial text-sm font-bold text-white">Traîneau prêt pour le 24 !</div>
+                <div class="text-[11px] text-emerald-200">4 jours de fête en famille</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- NAVIGATION PRINCIPALE (4 ONGLETS)                                       -->
+  <!-- ======================================================================= -->
+  <nav class="bg-white/95 backdrop-blur-md border-b-2 border-emerald-100 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between overflow-x-auto nice-scroll py-2.5 gap-2">
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
+          <button data-tab="presences" onclick="switchTab('presences')" class="nav-tab px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold flex items-center gap-2 transition whitespace-nowrap bg-[#14532d] text-white shadow-sm">
+            <span>🎄</span>
+            <span>Grille des Présences</span>
+          </button>
+          <button data-tab="repas" onclick="switchTab('repas')" class="nav-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center gap-2 transition whitespace-nowrap text-emerald-950 hover:bg-emerald-50">
+            <span>🍽️</span>
+            <span>Coulisses de la Cantine</span>
+          </button>
+          <button data-tab="cadeaux" onclick="switchTab('cadeaux')" class="nav-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center gap-2 transition whitespace-nowrap text-emerald-950 hover:bg-emerald-50">
+            <span>🎁</span>
+            <span>Hotte Top-Secrète</span>
+          </button>
+          <button data-tab="album" onclick="switchTab('album')" class="nav-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center gap-2 transition whitespace-nowrap text-emerald-950 hover:bg-emerald-50">
+            <span>📸</span>
+            <span>Album Souvenirs</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======================================================================= -->
+  <!-- CONTENU PRINCIPAL                                                       -->
+  <!-- ======================================================================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2 : GRILLE DES PROGRAMMES (PRÉSENCES DU 24 AU 27 DÉC.)        -->
+    <!-- ===================================================================== -->
+    <section id="panel-presences" class="tab-panel space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#15803d] bg-emerald-100/80 px-3 py-1 rounded-full mb-1.5">
+            <span>🌲 AUDIMAT & COUVERTS • DU 24 AU 27 DÉCEMBRE 2026</span>
+          </div>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#0f1713]">
+            La Grille des Présences (Qui est là quand ?)
+          </h2>
+          <p class="text-sm text-neutral-600 mt-1">
+            Cochez ou décochez chaque créneau de repas. Les compteurs par personne et par repas en bas du tableau se mettent à jour automatiquement.
+          </p>
+        </div>
+
+        <!-- Formulaire rapide d'ajout d'un invité -->
+        <form onsubmit="handleAddMember(event)" class="flex flex-wrap items-center gap-2 bg-white p-2.5 rounded-3xl border border-emerald-200 shadow-sm">
+          <input type="text" id="new-member-name" required placeholder="Prénom de l'invité..." class="text-xs sm:text-sm px-4 py-2 rounded-full bg-emerald-50/50 border border-emerald-200 focus:outline-none focus:border-[#166534] w-44 sm:w-52" />
+          <button type="submit" class="bg-[#14532d] hover:bg-[#166534] text-white text-xs sm:text-sm font-extrabold px-4 py-2 rounded-full transition shadow-sm">
+            + Ajouter
+          </button>
+        </form>
+      </div>
+
+      <!-- Tableau des présences -->
+      <div class="tv-card rounded-3xl overflow-hidden">
+        <div class="overflow-x-auto nice-scroll">
+          <table class="w-full text-left border-collapse min-w-[1650px]">
+            <thead>
+              <tr class="bg-[#14532d] text-white text-xs uppercase tracking-wider">
+                <th class="py-4 px-5 font-extrabold sticky left-0 bg-[#14532d] z-20 min-w-[190px] border-r border-emerald-800 whitespace-nowrap">
+                  🎄 Participant
+                </th>
+                <th class="py-4 px-5 text-center border-r border-emerald-800 min-w-[195px] whitespace-nowrap">
+                  <div class="text-emerald-200 text-xs font-bold">Jeudi 24 Déc.</div>
+                  <div class="font-extrabold text-sm mt-1">Midi</div>
+                </th>
+                <th class="py-4 px-5 text-center border-r border-emerald-800 bg-[#b91c1c] min-w-[195px] whitespace-nowrap">
+                  <div class="text-[#fde047] text-xs font-black">★ Jeudi 24 Déc.</div>
+                  <div class="font-extrabold text-sm mt-1">Réveillon</div>
+                </th>
+                <th class="py-4 px-5 text-center border-r border-emerald-800 bg-[#15803d] min-w-[195px] whitespace-nowrap">
+                  <div class="text-[#fde047] text-xs font-black">★ Vendredi 25 Déc.</div>
+                  <div class="font-extrabold text-sm mt-1">Midi • Noël</div>
+                </th>
+                <th class="py-4 px-5 text-center border-r border-emerald-800 min-w-[195px] whitespace-nowrap">
+                  <div class="text-emerald-200 text-xs font-bold">Vendredi 25 Déc.</div>
+                  <div class="font-extrabold text-sm mt-1">Soir</div>
+                </th>
+                <th class="py-4 px-5 text-center border-r border-emerald-800 min-w-[195px] whitespace-nowrap">
+                  <div class="text-emerald-200 text-xs font-bold">Samedi 26 Déc.</div>
+                  <div class="font-extrabold text-sm mt-1">Midi</div>
+                </th>
+                <th class="py-4 px-5 text-center border-r border-emerald-800 min-w-[195px] whitespace-nowrap">
+                  <div class="text-emerald-200 text-xs font-bold">Samedi 26 Déc.</div>
+                  <div class="font-extrabold text-sm mt-1">Soir</div>
+                </th>
+                <th class="py-4 px-5 text-center border-r border-emerald-800 min-w-[195px] whitespace-nowrap">
+                  <div class="text-emerald-200 text-xs font-bold">Dimanche 27 Déc.</div>
+                  <div class="font-extrabold text-sm mt-1">Midi</div>
+                </th>
+                <th class="py-4 px-5 text-center min-w-[125px] whitespace-nowrap">
+                  <div class="text-emerald-200 text-xs font-bold">Total</div>
+                  <div class="font-extrabold text-sm mt-1">Repas</div>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="presence-tbody" class="divide-y divide-emerald-100 text-sm">
+              <!-- Généré en JS -->
+            </tbody>
+            <tfoot>
+              <tr id="presence-tfoot" class="bg-[#0f291c] text-white font-extrabold text-xs">
+                <!-- Totaux par repas -->
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3 : LES COULISSES DE LA CANTINE (REPAS & QUI PRÉPARE QUOI)    -->
+    <!-- ===================================================================== -->
+    <section id="panel-repas" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#15803d] bg-emerald-100/80 px-3 py-1 rounded-full mb-1.5">
+            <span>🍴 GASTRONOMIE & LOGISTIQUE • DU 24 SOIR AU 27 MIDI</span>
+          </div>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#0f1713]">
+            Les Coulisses de la Cantine
+          </h2>
+          <p class="text-sm text-neutral-600 mt-1">
+            Ajoutez vos idées de plats, désignez le chef responsable et suivez l'avancement (<span class="font-bold text-amber-700">Idée</span> → <span class="font-bold text-sky-700">Validé</span> → <span class="font-bold text-emerald-700">Prêt</span>).
+          </p>
+        </div>
+      </div>
+
+      <!-- Formulaire d'ajout de plat -->
+      <form onsubmit="handleAddDish(event)" class="tv-card rounded-3xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+        <div class="lg:col-span-3">
+          <label class="block text-xs font-extrabold text-emerald-950 mb-1">Repas</label>
+          <select id="dish-slot" class="w-full text-sm border border-emerald-200 rounded-2xl px-3.5 py-2.5 bg-emerald-50/40 font-bold text-neutral-800 focus:outline-none focus:border-[#166534]">
+            <option value="24 Soir (Réveillon)">24 Soir (Réveillon)</option>
+            <option value="25 Midi (Déjeuner de Noël)">25 Midi (Déjeuner de Noël)</option>
+            <option value="25 Soir">25 Soir</option>
+            <option value="26 Midi">26 Midi</option>
+            <option value="26 Soir">26 Soir</option>
+            <option value="27 Midi">27 Midi</option>
+          </select>
+        </div>
+        <div class="lg:col-span-2">
+          <label class="block text-xs font-extrabold text-emerald-950 mb-1">Catégorie</label>
+          <select id="dish-cat" class="w-full text-sm border border-emerald-200 rounded-2xl px-3.5 py-2.5 bg-emerald-50/40 font-bold text-neutral-800 focus:outline-none focus:border-[#166534]">
+            <option value="🥂 Boissons/Apéro">🥂 Boissons/Apéro</option>
+            <option value="🦪 Entrée">🦪 Entrée</option>
+            <option value="🍗 Plat">🍗 Plat</option>
+            <option value="🍰 Dessert">🍰 Dessert</option>
+          </select>
+        </div>
+        <div class="lg:col-span-4">
+          <label class="block text-xs font-extrabold text-emerald-950 mb-1">Intitulé du plat</label>
+          <input type="text" id="dish-name" required placeholder="Ex: Chapon aux marrons, Huîtres..." class="w-full text-sm border border-emerald-200 rounded-2xl px-3.5 py-2.5 bg-white focus:outline-none focus:border-[#166534]" />
+        </div>
+        <div class="lg:col-span-2">
+          <label class="block text-xs font-extrabold text-emerald-950 mb-1">Qui prépare ?</label>
+          <select id="dish-chef" class="w-full text-sm border border-emerald-200 rounded-2xl px-3.5 py-2.5 bg-emerald-50/40 font-bold text-neutral-800 focus:outline-none focus:border-[#166534]">
+          </select>
+        </div>
+        <div class="lg:col-span-1">
+          <button type="submit" class="w-full bg-[#15803d] hover:bg-[#14532d] text-white font-extrabold text-sm py-2.5 px-3 rounded-2xl transition shadow">
+            + OK
+          </button>
+        </div>
+      </form>
+
+      <!-- Cartes par repas -->
+      <div id="meals-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Généré en JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4 : LA HOTTE TOP-SECRÈTE (CADEAUX & BOUCLIER ANTI-SPOIL)      -->
+    <!-- ===================================================================== -->
+    <section id="panel-cadeaux" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#dc2626] bg-red-100/80 px-3 py-1 rounded-full mb-1.5">
+            <span>🎅 CONFIDENTIEL • OPÉRATION HOTTE 2026</span>
+          </div>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#0f1713]">
+            La Hotte Top-Secrète & Bouclier Anti-Spoil
+          </h2>
+          <p class="text-sm text-neutral-600 mt-1">
+            Chaque fiche possède deux onglets : <strong class="text-emerald-900">Liste de souhaits</strong> (visible par tous) et <strong class="text-[#dc2626]">Cadeaux achetés</strong> (verrouillé par défaut pour protéger la surprise !).
+          </p>
+        </div>
+
+        <button onclick="lockAllSpoilers()" class="bg-[#14532d] hover:bg-[#0f291c] text-[#fde047] text-xs font-extrabold px-4 py-2.5 rounded-full transition flex items-center gap-2 self-start lg:self-auto shadow">
+          <span>🔒</span>
+          <span>Reverrouiller tous les achats</span>
+        </button>
+      </div>
+
+      <!-- Cartes cadeaux par personne -->
+      <div id="gifts-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <!-- Généré en JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 5 : ALBUM SOUVENIRS (GALERIE FAMILLE)                         -->
+    <!-- ===================================================================== -->
+    <section id="panel-album" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#15803d] bg-emerald-100/80 px-3 py-1 rounded-full mb-1.5">
+            <span>⭐ LES ARCHIVES DE LA CHAÎNE • PLATEAU & COULISSES</span>
+          </div>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#0f1713]">
+            Album Souvenirs chez Tickette
+          </h2>
+          <p class="text-sm text-neutral-600 mt-1">
+            Les clichés cultes de la famille : ajoutez vos photos (fichier ou lien URL) avec une légende, ou retirez celles que vous souhaitez.
+          </p>
+        </div>
+      </div>
+
+      <!-- Formulaire d'ajout de photo (Fichier ou URL + Titre / Légende) -->
+      <form onsubmit="handleAddPhotoForm(event)" class="tv-card rounded-3xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+        <div class="lg:col-span-3">
+          <label class="block text-xs font-extrabold text-emerald-950 mb-1">Titre du cliché</label>
+          <input type="text" id="photo-title-input" placeholder="Ex: L'ouverture des huîtres" class="w-full text-sm border border-emerald-200 rounded-2xl px-3.5 py-2 bg-white focus:outline-none focus:border-[#166534]" />
+        </div>
+        <div class="lg:col-span-3">
+          <label class="block text-xs font-extrabold text-emerald-950 mb-1">Légende</label>
+          <input type="text" id="photo-caption-input" placeholder="Ex: Ambiance au top chez Tickette" class="w-full text-sm border border-emerald-200 rounded-2xl px-3.5 py-2 bg-white focus:outline-none focus:border-[#166534]" />
+        </div>
+        <div class="lg:col-span-3">
+          <label class="block text-xs font-extrabold text-emerald-950 mb-1">Fichier image (téléphone/PC)</label>
+          <input type="file" id="photo-file-input" accept="image/*" class="w-full text-xs text-neutral-600 file:mr-2.5 file:py-2 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-extrabold file:bg-emerald-100 file:text-[#14532d] hover:file:bg-emerald-200 cursor-pointer" />
+        </div>
+        <div class="lg:col-span-2">
+          <label class="block text-xs font-extrabold text-emerald-950 mb-1">Ou lien URL</label>
+          <input type="url" id="photo-url-input" placeholder="https://..." class="w-full text-sm border border-emerald-200 rounded-2xl px-3.5 py-2 bg-white focus:outline-none focus:border-[#166534]" />
+        </div>
+        <div class="lg:col-span-1">
+          <button type="submit" class="w-full bg-[#14532d] hover:bg-[#166534] text-white font-extrabold text-xs sm:text-sm py-2.5 px-3 rounded-2xl transition shadow">
+            + OK
+          </button>
+        </div>
+      </form>
+
+      <!-- Grille Polaroids -->
+      <div id="album-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 pt-2">
+        <!-- Généré en JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Séparateur décoratif festif au bas de la page -->
+  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-center gap-4 text-emerald-700/70 select-none">
+    <div class="h-px flex-1 bg-gradient-to-r from-transparent via-emerald-300 to-transparent"></div>
+    <span class="text-sm font-editorial font-bold flex items-center gap-2 text-[#14532d]">
+      <span>🎄</span>
+      <span>✨</span>
+      <span>🦌</span>
+      <span>Joyeux Noël chez Tickette</span>
+      <span>🦌</span>
+      <span>✨</span>
+      <span>🎄</span>
+    </span>
+    <div class="h-px flex-1 bg-gradient-to-r from-transparent via-emerald-300 to-transparent"></div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODALE EXPORT / SAUVEGARDE                                              -->
+  <!-- ======================================================================= -->
+  <div id="modal-data" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border-2 border-emerald-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-editorial text-xl font-bold text-[#0f1713]">Sauvegarde & Partage des données</h3>
+        <button onclick="closeModal('modal-data')" class="text-neutral-400 hover:text-black text-xl font-bold">&times;</button>
+      </div>
+      <p class="text-xs text-neutral-600 leading-relaxed">
+        Toutes vos modifications (présences, repas, cadeaux, photos) sont sauvegardées automatiquement sur cet appareil. Pour envoyer l'état actuel à un proche, copiez le code ci-dessous ou importez le sien.
+      </p>
+      <textarea id="export-json-box" rows="4" readonly class="w-full text-[11px] font-mono bg-emerald-50/60 border border-emerald-200 rounded-2xl p-3 text-neutral-700"></textarea>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex gap-2">
+          <button onclick="copyExportData()" class="bg-[#14532d] hover:bg-[#166534] text-white text-xs font-extrabold px-4 py-2 rounded-full transition">
+            📋 Copier le code
+          </button>
+          <button onclick="importFromPrompt()" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-950 text-xs font-extrabold px-4 py-2 rounded-full transition">
+            📥 Importer un code
+          </button>
+        </div>
+        <button onclick="resetAllData()" class="text-xs font-bold text-[#dc2626] hover:underline">
+          Réinitialiser par défaut
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de notification -->
+  <div id="toast" class="fixed top-16 right-4 bg-[#14532d] text-white border-2 border-[#eab308] px-4 py-3 rounded-full shadow-2xl text-xs font-extrabold flex items-center gap-2 transform -translate-y-24 opacity-0 transition-all duration-300 z-50">
+    <span class="text-[#fde047]">🎄</span>
+    <span id="toast-msg">Enregistré</span>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT : COMPTE À REBOURS, PRÉSENCES, REPAS, CADEAUX & ALBUM        -->
+  <!-- ======================================================================= -->
+  <script>
+    const STORAGE_KEY = 'noel_tickette_2026_v4';
+
+    const PRESENCE_SLOTS = [
+      { id: '24_midi', label: '24 Midi' },
+      { id: '24_soir', label: '24 Soir' },
+      { id: '25_midi', label: '25 Midi' },
+      { id: '25_soir', label: '25 Soir' },
+      { id: '26_midi', label: '26 Midi' },
+      { id: '26_soir', label: '26 Soir' },
+      { id: '27_midi', label: '27 Midi' }
+    ];
+
+    const MEAL_SLOTS = [
+      '24 Soir (Réveillon)',
+      '25 Midi (Déjeuner de Noël)',
+      '25 Soir',
+      '26 Midi',
+      '26 Soir',
+      '27 Midi'
+    ];
+
+    const DEFAULT_STATE = {
+      members: [
+        { id: 'm1', name: 'Tickette', badge: 'Maîtresse de Maison', avatar: '19059.jpg', presence: { '24_midi': true, '24_soir': true, '25_midi': true, '25_soir': true, '26_midi': true, '26_soir': true, '27_midi': true } },
+        { id: 'm2', name: 'Florian', badge: 'Régie & Champagne', avatar: '19077.jpg', presence: { '24_midi': true, '24_soir': true, '25_midi': true, '25_soir': true, '26_midi': true, '26_soir': true, '27_midi': false } },
+        { id: 'm3', name: 'Sylvie', badge: 'Chroniqueuse Gastronomie', avatar: '19054.jpg', presence: { '24_midi': false, '24_soir': true, '25_midi': true, '25_soir': true, '26_midi': true, '26_soir': true, '27_midi': true } },
+        { id: 'm4', name: 'Arthur', badge: 'Inspecteur des Cadeaux', avatar: '19055.jpg', presence: { '24_midi': true, '24_soir': true, '25_midi': true, '25_soir': true, '26_midi': true, '26_soir': false, '27_midi': false } },
+        { id: 'm5', name: 'Félix', badge: 'Lutin de l’Escalier', avatar: '19052.jpg', presence: { '24_midi': true, '24_soir': true, '25_midi': true, '25_soir': true, '26_midi': true, '26_soir': true, '27_midi': true } },
+        { id: 'm6', name: 'Nolan', badge: 'Roi de la Bûche', avatar: '19040.jpg', presence: { '24_midi': true, '24_soir': true, '25_midi': true, '25_soir': true, '26_midi': true, '26_soir': true, '27_midi': true } },
+        { id: 'm7', name: 'Olivier', badge: 'Sommelier Officiel', avatar: '19061.jpg', presence: { '24_midi': false, '24_soir': true, '25_midi': true, '25_soir': true, '26_midi': true, '26_soir': false, '27_midi': false } },
+        { id: 'm8', name: 'Sarah', badge: 'Ambiance & Zapping', avatar: '19097.jpg', presence: { '24_midi': false, '24_soir': true, '25_midi': true, '25_soir': true, '26_midi': true, '26_soir': true, '27_midi': true } }
+      ],
+      dishes: [
+        { id: 'd1', slot: '24 Soir (Réveillon)', cat: '🥂 Boissons/Apéro', name: 'Champagne brut & gougères au comté', chef: 'Florian', status: 'Validé' },
+        { id: 'd2', slot: '24 Soir (Réveillon)', cat: '🦪 Entrée', name: 'Huîtres de Cancale & Foie gras mi-cuit', chef: 'Olivier', status: 'Prêt' },
+        { id: 'd3', slot: '24 Soir (Réveillon)', cat: '🍗 Plat', name: 'Saumon gravlax & blinis maison', chef: 'Sylvie', status: 'Validé' },
+        { id: 'd4', slot: '25 Midi (Déjeuner de Noël)', cat: '🍗 Plat', name: 'Chapon fermier aux marrons & gratin dauphinois', chef: 'Tickette', status: 'Validé' },
+        { id: 'd5', slot: '25 Midi (Déjeuner de Noël)', cat: '🍰 Dessert', name: 'Bûche glacée chocolat-praliné', chef: 'Sarah', status: 'Idée' },
+        { id: 'd6', slot: '26 Midi', cat: '🍗 Plat', name: 'Grand brunch des restes & velouté de potimarron', chef: 'Tickette', status: 'Idée' }
+      ],
+      wishes: [
+        { id: 'w1', memberId: 'm1', title: 'Un beau livre sur les jardins et roses anciennes' },
+        { id: 'w2', memberId: 'm1', title: 'Coffret de thés parfumés Mariage Frères' },
+        { id: 'w3', memberId: 'm2', title: 'Un bon vin rouge de Bourgogne ou un livre photo' },
+        { id: 'w4', memberId: 'm3', title: 'Écharpe en laine mérinos couleur camel' },
+        { id: 'w5', memberId: 'm4', title: 'Casque audio Bluetooth sans fil' },
+        { id: 'w6', memberId: 'm5', title: 'Boîte Lego Technic ou jeu de société Skyjo' },
+        { id: 'w7', memberId: 'm6', title: 'Maillot de foot ou roman d’aventure' }
+      ],
+      boughtGifts: [
+        { id: 'b1', memberId: 'm1', title: 'Beau livre sur les jardins (Éditions Gallimard)', buyer: 'Florian & Sylvie' },
+        { id: 'b2', memberId: 'm5', title: 'Jeu de société Skyjo + cartes', buyer: 'Tickette' }
+      ],
+      photos: [
+        { id: 'p1', src: '19104.jpg', title: 'La Grande Tablée', caption: 'Toute la famille réunie autour de la nappe rouge', rotate: '-1deg' },
+        { id: 'p2', src: '19059.jpg', title: 'Contrôle Qualité', caption: 'Tickette valide officiellement les bulles du réveillon', rotate: '1.5deg' },
+        { id: 'p3', src: '19040.jpg', title: 'L’Escalier des Cousins', caption: 'Alignement réglementaire devant la guirlande', rotate: '-1.5deg' },
+        { id: 'p4', src: '19077.jpg', title: 'Soirée de Gala', caption: 'Nœud papillon et esprit Canal+ au salon', rotate: '1deg' },
+        { id: 'p5', src: '19055.jpg', title: 'Ouverture des Paquets', caption: 'Inspection minutieuse sous le sapin', rotate: '-1deg' },
+        { id: 'p6', src: '19097.jpg', title: 'Le Debrief du Canapé', caption: 'Fous rires garantis après la bûche', rotate: '1.5deg' }
+      ]
+    };
+
+    let appState = loadState();
+    let unlockedSpoilers = {};
+    let activeGiftTab = {};
+    let countdownInterval = null;
+
+    function cloneDefaultState() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const base = cloneDefaultState();
+          return {
+            members: Array.isArray(parsed.members) ? parsed.members : base.members,
+            dishes: Array.isArray(parsed.dishes) ? parsed.dishes : base.dishes,
+            wishes: Array.isArray(parsed.wishes) ? parsed.wishes : base.wishes,
+            boughtGifts: Array.isArray(parsed.boughtGifts) ? parsed.boughtGifts : base.boughtGifts,
+            photos: Array.isArray(parsed.photos) ? parsed.photos : base.photos
+          };
+        }
+      } catch (e) {
+        console.warn('Erreur lecture localStorage :', e);
+      }
+      return cloneDefaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Erreur sauvegarde localStorage :', e);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-msg');
+      if (!el || !msgEl) return;
+      msgEl.textContent = msg;
+      el.classList.remove('-translate-y-24', 'opacity-0');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => {
+        el.classList.add('-translate-y-24', 'opacity-0');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // 1. COMPTE À REBOURS (24 DÉCEMBRE 2026 À 19:00:00)
+    // =========================================================================
+    function initCountdown() {
+      const targetDate = new Date(2026, 11, 24, 19, 0, 0).getTime(); // 24 Déc 2026 19:00:00 heure locale
+      const endOfChristmas = new Date(2026, 11, 27, 18, 0, 0).getTime();
+
+      function updateTimer() {
+        const now = Date.now();
+        const diff = targetDate - now;
+
+        const daysEl = document.getElementById('cd-days');
+        const hoursEl = document.getElementById('cd-hours');
+        const minsEl = document.getElementById('cd-mins');
+        const secsEl = document.getElementById('cd-secs');
+        const labelEl = document.getElementById('countdown-label');
+        const digitsEl = document.getElementById('countdown-digits');
+
+        if (!daysEl || !hoursEl || !minsEl || !secsEl) return;
+
+        if (diff <= 0) {
+          if (labelEl) {
+            labelEl.innerHTML = `
+              <span class="w-2 h-2 rounded-full bg-[#fde047] live-dot"></span>
+              <span class="text-[#fde047]">🎄 C’EST NOËL CHEZ TICKETTE !</span>
+            `;
+          }
+          if (digitsEl) {
+            digitsEl.className = 'bg-[#14281e] border border-emerald-700/80 rounded-2xl px-4 py-3 text-center';
+            digitsEl.innerHTML = now <= endOfChristmas
+              ? `<div class="font-editorial text-lg sm:text-xl font-bold text-[#fde047]">🥂 Joyeux Noël en direct du salon !</div>`
+              : `<div class="font-editorial text-lg sm:text-xl font-bold text-emerald-200">✨ Merci pour ce merveilleux Noël 2026 !</div>`;
+          }
+          if (countdownInterval) {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+          }
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+        daysEl.textContent = String(days).padStart(2, '0');
+        hoursEl.textContent = String(hours).padStart(2, '0');
+        minsEl.textContent = String(mins).padStart(2, '0');
+        secsEl.textContent = String(secs).padStart(2, '0');
+      }
+
+      updateTimer();
+      if (countdownInterval) clearInterval(countdownInterval);
+      countdownInterval = setInterval(updateTimer, 1000);
+    }
+
+    // Navigation par onglets
+    window.switchTab = function(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const activePanel = document.getElementById(`panel-${tabName}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('bg-[#14532d]', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-emerald-950', 'hover:bg-emerald-50');
+        } else {
+          btn.classList.remove('bg-[#14532d]', 'text-white', 'shadow-sm');
+          btn.classList.add('text-emerald-950', 'hover:bg-emerald-50');
+        }
+      });
+    };
+
+    window.openModal = id => {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+    window.closeModal = id => {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    };
+
+    // Jingle Canal+ / Antenne synthétisé
+    let audioCtx = null;
+    window.playCanalJingle = function() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) {
+          showToast('🎺 Jingle Canal Tickette+ diffusé !');
+          return;
+        }
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const jingle = [
+          { freq: 392.00, t: 0.00, d: 0.14 },
+          { freq: 523.25, t: 0.14, d: 0.14 },
+          { freq: 659.25, t: 0.28, d: 0.16 },
+          { freq: 783.99, t: 0.45, d: 0.45 }
+        ];
+        jingle.forEach(n => {
+          const start = audioCtx.currentTime + n.t;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(n.freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.exponentialRampToValueAtTime(0.22, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, start + n.d);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(start);
+          osc.stop(start + n.d + 0.03);
+        });
+      } catch (e) {
+        console.warn(e);
+      }
+      showToast('🎺 Jingle Canal Tickette+ diffusé !');
+    };
+
+    // =========================================================================
+    // 2. GRILLE DES PRÉSENCES (DU 24 MIDI AU 27 MIDI)
+    // =========================================================================
+    window.togglePresence = function(memberId, slotId) {
+      const member = appState.members.find(m => m.id === memberId);
+      if (!member) return;
+      if (!member.presence) member.presence = {};
+      member.presence[slotId] = !member.presence[slotId];
+      saveState();
+      renderPresence();
+    };
+
+    window.handleAddMember = function(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('new-member-name');
+      const name = nameInput.value.trim();
+      if (!name) return;
+
+      const defaultPresence = {};
+      PRESENCE_SLOTS.forEach(s => {
+        defaultPresence[s.id] = (s.id === '24_soir' || s.id === '25_midi');
+      });
+
+      appState.members.push({
+        id: 'm_' + Date.now(),
+        name,
+        badge: '',
+        avatar: '',
+        presence: defaultPresence
+      });
+
+      saveState();
+      renderAll();
+      nameInput.value = '';
+      showToast(`🎄 ${name} ajouté(e) à la grille des présences !`);
+    };
+
+    window.removeMember = function(memberId) {
+      const member = appState.members.find(m => m.id === memberId);
+      if (!member) return;
+      appState.members = appState.members.filter(m => m.id !== memberId);
+      appState.wishes = appState.wishes.filter(w => w.memberId !== memberId);
+      appState.boughtGifts = appState.boughtGifts.filter(b => b.memberId !== memberId);
+      saveState();
+      renderAll();
+      showToast(`${member.name} retiré(e) de la liste`);
+    };
+
+    function renderPresence() {
+      const tbody = document.getElementById('presence-tbody');
+      const tfoot = document.getElementById('presence-tfoot');
+      if (!tbody || !tfoot) return;
+
+      if (appState.members.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="9" class="py-8 px-4 text-center text-neutral-500 font-semibold">
+              Aucun invité dans la grille. Ajoutez un participant ci-dessus !
+            </td>
+          </tr>
+        `;
+      } else {
+        tbody.innerHTML = appState.members.map(m => {
+          const presence = m.presence || {};
+          const memberMealCount = PRESENCE_SLOTS.reduce((acc, s) => acc + (presence[s.id] ? 1 : 0), 0);
+          const initials = escapeHtml((m.name || '?').slice(0, 2).toUpperCase());
+
+          const avatarHtml = m.avatar
+            ? `<img src="${escapeHtml(m.avatar)}" alt="${escapeHtml(m.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-9 h-9 rounded-full object-cover border-2 border-emerald-300 shrink-0" />
+               <div style="display:none" class="w-9 h-9 rounded-full bg-emerald-100 text-[#14532d] font-extrabold text-xs items-center justify-center border border-emerald-300 shrink-0">${initials}</div>`
+            : `<div class="w-9 h-9 rounded-full bg-emerald-100 text-[#14532d] font-extrabold text-xs flex items-center justify-center border border-emerald-300 shrink-0">${initials}</div>`;
+
+          const cellsHtml = PRESENCE_SLOTS.map(s => {
+            const isPresent = Boolean(presence[s.id]);
+            const isHighlight = s.id === '24_soir' || s.id === '25_midi';
+            const btnClass = isPresent
+              ? 'bg-[#15803d] hover:bg-[#14532d] text-white border-[#14532d] shadow-sm scale-105'
+              : 'bg-neutral-100 hover:bg-emerald-50 text-neutral-400 border-neutral-200';
+
+            return `
+              <td class="py-4 px-5 text-center border-r border-emerald-100 min-w-[195px] whitespace-nowrap ${isHighlight ? 'bg-amber-50/40' : ''}">
+                <button
+                  type="button"
+                  onclick="togglePresence('${m.id}', '${s.id}')"
+                  aria-pressed="${isPresent}"
+                  title="${escapeHtml(m.name)} — ${s.label} : ${isPresent ? 'Présent(e)' : 'Absent(e)'}"
+                  class="w-10 h-10 rounded-xl border-2 font-black text-sm inline-flex items-center justify-center transition cursor-pointer ${btnClass}">
+                  ${isPresent ? '✓' : '—'}
+                </button>
+              </td>
+            `;
+          }).join('');
+
+          return `
+            <tr class="hover:bg-emerald-50/50 transition group">
+              <td class="py-4 px-5 sticky left-0 bg-white group-hover:bg-emerald-50/90 z-10 border-r border-emerald-100 min-w-[190px]">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-3 min-w-0">
+                    ${avatarHtml}
+                    <div class="font-extrabold text-base text-[#0f1713] truncate">${escapeHtml(m.name)}</div>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="removeMember('${m.id}')"
+                    title="Retirer ${escapeHtml(m.name)}"
+                    class="text-neutral-300 hover:text-[#dc2626] text-xs font-extrabold px-1.5 py-1 rounded-lg transition">
+                    ✕
+                  </button>
+                </div>
+              </td>
+              ${cellsHtml}
+              <td class="py-4 px-5 text-center font-extrabold text-xs text-[#14532d] bg-emerald-50/40 min-w-[125px] whitespace-nowrap">
+                <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 border border-emerald-200 whitespace-nowrap">
+                  ${memberMealCount} / ${PRESENCE_SLOTS.length}
+                </span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Ligne des totaux par créneau
+      let grandTotalMeals = 0;
+      const slotTotalsHtml = PRESENCE_SLOTS.map(s => {
+        const count = appState.members.reduce((acc, m) => acc + (m.presence && m.presence[s.id] ? 1 : 0), 0);
+        grandTotalMeals += count;
+        const isStar = s.id === '24_soir' || s.id === '25_midi';
+        return `
+          <td class="py-4 px-5 text-center border-r border-emerald-800 min-w-[195px] whitespace-nowrap ${isStar ? 'bg-[#14532d] text-[#fde047]' : ''}">
+            <div class="text-sm font-black">${count}</div>
+            <div class="text-[10px] font-semibold opacity-80">couvert${count > 1 ? 's' : ''}</div>
+          </td>
+        `;
+      }).join('');
+
+      tfoot.innerHTML = `
+        <td class="py-4 px-5 sticky left-0 bg-[#0f291c] z-10 border-r border-emerald-800 min-w-[190px] uppercase tracking-wider whitespace-nowrap">
+          🍽️ Total (${appState.members.length} pers.)
+        </td>
+        ${slotTotalsHtml}
+        <td class="py-4 px-5 text-center text-[#fde047] min-w-[125px] whitespace-nowrap">
+          <div class="text-sm font-black">${grandTotalMeals}</div>
+          <div class="text-[10px] font-semibold opacity-80">cumul</div>
+        </td>
+      `;
+    }
+
+    // =========================================================================
+    // 3. COULISSES DE LA CANTINE (REPAS & QUI PRÉPARE)
+    // =========================================================================
+    function populateChefSelect() {
+      const select = document.getElementById('dish-chef');
+      if (!select) return;
+      const currentVal = select.value;
+      const names = appState.members.map(m => m.name);
+      if (!names.includes('Collectif Famille')) names.push('Collectif Famille');
+
+      select.innerHTML = names.map(name =>
+        `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`
+      ).join('');
+
+      if (currentVal && names.includes(currentVal)) {
+        select.value = currentVal;
+      }
+    }
+
+    window.handleAddDish = function(e) {
+      e.preventDefault();
+      const slot = document.getElementById('dish-slot').value;
+      const cat = document.getElementById('dish-cat').value;
+      const nameInput = document.getElementById('dish-name');
+      const name = nameInput.value.trim();
+      const chef = document.getElementById('dish-chef').value || 'Tickette';
+      if (!name) return;
+
+      appState.dishes.push({
+        id: 'd_' + Date.now(),
+        slot,
+        cat,
+        name,
+        chef,
+        status: 'Idée'
+      });
+
+      saveState();
+      renderMeals();
+      nameInput.value = '';
+      showToast(`🍽️ "${name}" ajouté au menu (${slot}) !`);
+    };
+
+    window.cycleDishStatus = function(dishId) {
+      const order = ['Idée', 'Validé', 'Prêt'];
+      const dish = appState.dishes.find(d => d.id === dishId);
+      if (!dish) return;
+      const nextIdx = (order.indexOf(dish.status) + 1) % order.length;
+      dish.status = order[nextIdx];
+      saveState();
+      renderMeals();
+    };
+
+    window.deleteDish = function(dishId) {
+      appState.dishes = appState.dishes.filter(d => d.id !== dishId);
+      saveState();
+      renderMeals();
+      showToast('Plat supprimé du menu');
+    };
+
+    function renderMeals() {
+      const grid = document.getElementById('meals-grid');
+      if (!grid) return;
+
+      const statusBadge = {
+        'Idée': 'bg-amber-100 text-amber-800 border-amber-200',
+        'Validé': 'bg-sky-100 text-sky-800 border-sky-200',
+        'Prêt': 'bg-emerald-100 text-emerald-800 border-emerald-300'
+      };
+
+      grid.innerHTML = MEAL_SLOTS.map(slot => {
+        const items = appState.dishes.filter(d => d.slot === slot);
+        const isFestive = slot.includes('Réveillon') || slot.includes('Noël');
+
+        const listHtml = items.length === 0
+          ? `<div class="text-xs text-neutral-400 italic py-4 text-center">Aucun plat prévu pour ce repas.</div>`
+          : items.map(d => `
+              <div class="p-3 rounded-2xl bg-emerald-50/40 border border-emerald-100 flex items-start justify-between gap-2">
+                <div class="min-w-0 space-y-1">
+                  <div class="text-[11px] font-extrabold text-[#15803d]">${escapeHtml(d.cat)}</div>
+                  <div class="text-sm font-bold text-[#0f1713] leading-snug">${escapeHtml(d.name)}</div>
+                  <div class="text-xs text-neutral-600">👨‍🍳 Chef : <strong class="text-emerald-950">${escapeHtml(d.chef)}</strong></div>
+                </div>
+                <div class="flex flex-col items-end gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onclick="cycleDishStatus('${d.id}')"
+                    title="Cliquer pour changer le statut"
+                    class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border transition cursor-pointer ${statusBadge[d.status] || statusBadge['Idée']}">
+                    ${escapeHtml(d.status)}
+                  </button>
+                  <button
+                    type="button"
+                    onclick="deleteDish('${d.id}')"
+                    title="Supprimer ce plat"
+                    class="text-[11px] text-neutral-400 hover:text-[#dc2626] font-bold">
+                    Supprimer
+                  </button>
+                </div>
+              </div>
+            `).join('');
+
+        return `
+          <div class="tv-card rounded-3xl overflow-hidden flex flex-col">
+            <div class="px-5 py-3.5 ${isFestive ? 'bg-gradient-to-r from-[#14532d] to-[#b91c1c]' : 'bg-[#14532d]'} text-white flex items-center justify-between">
+              <h3 class="font-editorial text-base font-bold">${escapeHtml(slot)}</h3>
+              <span class="text-xs font-extrabold bg-black/25 px-2.5 py-0.5 rounded-full">
+                ${items.length} plat${items.length > 1 ? 's' : ''}
+              </span>
+            </div>
+            <div class="p-4 space-y-2.5 flex-1">
+              ${listHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 4. HOTTE TOP-SECRÈTE (SOUHAITS & CADEAUX ACHETÉS ANTI-SPOIL)
+    // =========================================================================
+    window.setMemberGiftTab = function(memberId, tab) {
+      activeGiftTab[memberId] = tab;
+      renderGifts();
+    };
+
+    window.unlockSpoiler = function(memberId) {
+      unlockedSpoilers[memberId] = true;
+      renderGifts();
+    };
+
+    window.lockAllSpoilers = function() {
+      unlockedSpoilers = {};
+      Object.keys(activeGiftTab).forEach(k => {
+        activeGiftTab[k] = 'wishes';
+      });
+      renderGifts();
+      showToast('🔒 Tous les achats de cadeaux ont été reverrouillés !');
+    };
+
+    window.handleAddWish = function(e, memberId) {
+      e.preventDefault();
+      const input = document.getElementById(`wish-input-${memberId}`);
+      if (!input) return;
+      const title = input.value.trim();
+      if (!title) return;
+
+      appState.wishes.push({
+        id: 'w_' + Date.now(),
+        memberId,
+        title
+      });
+      saveState();
+      renderGifts();
+      showToast('🎁 Souhait ajouté à la liste !');
+    };
+
+    window.deleteWish = function(wishId) {
+      appState.wishes = appState.wishes.filter(w => w.id !== wishId);
+      saveState();
+      renderGifts();
+    };
+
+    window.markWishAsBought = function(wishId) {
+      const wish = appState.wishes.find(w => w.id === wishId);
+      if (!wish) return;
+      appState.boughtGifts.push({
+        id: 'b_' + Date.now(),
+        memberId: wish.memberId,
+        title: wish.title,
+        buyer: 'Un lutin de la famille'
+      });
+      appState.wishes = appState.wishes.filter(w => w.id !== wishId);
+      unlockedSpoilers[wish.memberId] = true;
+      activeGiftTab[wish.memberId] = 'bought';
+      saveState();
+      renderGifts();
+      showToast('✅ Cadeau transféré dans les achats secrets !');
+    };
+
+    window.handleAddBoughtGift = function(e, memberId) {
+      e.preventDefault();
+      const titleEl = document.getElementById(`bought-title-${memberId}`);
+      const buyerEl = document.getElementById(`bought-buyer-${memberId}`);
+      if (!titleEl) return;
+      const title = titleEl.value.trim();
+      const buyer = (buyerEl && buyerEl.value.trim()) || 'Père Noël';
+      if (!title) return;
+
+      appState.boughtGifts.push({
+        id: 'b_' + Date.now(),
+        memberId,
+        title,
+        buyer
+      });
+      unlockedSpoilers[memberId] = true;
+      saveState();
+      renderGifts();
+      showToast('🎁 Cadeau acheté enregistré !');
+    };
+
+    window.deleteBoughtGift = function(boughtId) {
+      appState.boughtGifts = appState.boughtGifts.filter(b => b.id !== boughtId);
+      saveState();
+      renderGifts();
+    };
+
+    function renderGifts() {
+      const container = document.getElementById('gifts-container');
+      if (!container) return;
+
+      container.innerHTML = appState.members.map(m => {
+        const currentTab = activeGiftTab[m.id] || 'wishes';
+        const isUnlocked = Boolean(unlockedSpoilers[m.id]);
+        const wishes = appState.wishes.filter(w => w.memberId === m.id);
+        const bought = appState.boughtGifts.filter(b => b.memberId === m.id);
+
+        let bodyHtml = '';
+        if (currentTab === 'wishes') {
+          const wishList = wishes.length === 0
+            ? `<div class="text-xs text-neutral-400 italic py-4 text-center">Aucune idée renseignée pour l’instant.</div>`
+            : wishes.map(w => `
+                <li class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-emerald-50/50 border border-emerald-100 text-xs">
+                  <span class="font-bold text-neutral-800">✨ ${escapeHtml(w.title)}</span>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onclick="markWishAsBought('${w.id}')"
+                      title="Marquer comme déjà acheté"
+                      class="bg-[#15803d] hover:bg-[#14532d] text-white font-extrabold px-2.5 py-1 rounded-full text-[10px] transition">
+                      J’achète !
+                    </button>
+                    <button
+                      type="button"
+                      onclick="deleteWish('${w.id}')"
+                      title="Supprimer ce souhait"
+                      class="text-neutral-400 hover:text-[#dc2626] font-bold px-1">
+                      ✕
+                    </button>
+                  </div>
+                </li>
+              `).join('');
+
+          bodyHtml = `
+            <ul class="space-y-2 mb-3">${wishList}</ul>
+            <form onsubmit="handleAddWish(event, '${m.id}')" class="flex gap-2">
+              <input type="text" id="wish-input-${m.id}" required placeholder="Ajouter une idée de cadeau..." class="flex-1 text-xs px-3 py-2 rounded-full border border-emerald-200 bg-white focus:outline-none focus:border-[#166534]" />
+              <button type="submit" class="bg-[#14532d] hover:bg-[#166534] text-white text-xs font-extrabold px-3.5 py-2 rounded-full transition">
+                +
+              </button>
+            </form>
+          `;
+        } else if (!isUnlocked) {
+          bodyHtml = `
+            <div class="bg-red-50/70 border border-red-200 rounded-2xl p-4 text-center space-y-2.5">
+              <div class="text-2xl">🛡️</div>
+              <div class="font-editorial text-sm font-bold text-[#991b1b]">
+                Zone protégée anti-spoil (${bought.length} cadeau${bought.length > 1 ? 'x' : ''})
+              </div>
+              <p class="text-[11px] text-neutral-600">
+                Si vous êtes <strong>${escapeHtml(m.name)}</strong>, ne cliquez pas ! Sinon, déverrouillez pour éviter les doublons.
+              </p>
+              <button
+                type="button"
+                onclick="unlockSpoiler('${m.id}')"
+                class="bg-[#dc2626] hover:bg-[#b91c1c] text-white text-xs font-extrabold px-4 py-2 rounded-full transition shadow-sm">
+                🔓 Je ne suis pas ${escapeHtml(m.name)}, voir les achats
+              </button>
+            </div>
+          `;
+        } else {
+          const boughtList = bought.length === 0
+            ? `<div class="text-xs text-neutral-400 italic py-3 text-center">Aucun cadeau enregistré comme acheté.</div>`
+            : bought.map(b => `
+                <li class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-red-50/60 border border-red-100 text-xs">
+                  <div>
+                    <div class="font-extrabold text-[#0f1713]">🎁 ${escapeHtml(b.title)}</div>
+                    <div class="text-[11px] text-[#b91c1c] font-bold">Offert par : ${escapeHtml(b.buyer)}</div>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="deleteBoughtGift('${b.id}')"
+                    title="Retirer cet achat"
+                    class="text-neutral-400 hover:text-[#dc2626] font-bold px-1.5">
+                    ✕
+                  </button>
+                </li>
+              `).join('');
+
+          bodyHtml = `
+            <ul class="space-y-2 mb-3">${boughtList}</ul>
+            <form onsubmit="handleAddBoughtGift(event, '${m.id}')" class="space-y-2">
+              <input type="text" id="bought-title-${m.id}" required placeholder="Cadeau déjà acheté..." class="w-full text-xs px-3 py-2 rounded-full border border-red-200 bg-white focus:outline-none focus:border-[#dc2626]" />
+              <div class="flex gap-2">
+                <input type="text" id="bought-buyer-${m.id}" placeholder="Acheté par (ex: Florian)" class="flex-1 text-xs px-3 py-2 rounded-full border border-red-200 bg-white focus:outline-none focus:border-[#dc2626]" />
+                <button type="submit" class="bg-[#dc2626] hover:bg-[#b91c1c] text-white text-xs font-extrabold px-3.5 py-2 rounded-full transition">
+                  Enregistrer
+                </button>
+              </div>
+            </form>
+          `;
+        }
+
+        return `
+          <div class="tv-card rounded-3xl overflow-hidden flex flex-col">
+            <div class="bg-[#14532d] text-white px-5 py-3.5 flex items-center justify-between">
+              <div>
+                <h3 class="font-editorial text-lg font-bold">${escapeHtml(m.name)}</h3>
+                <div class="text-[11px] text-emerald-200 font-semibold">${escapeHtml(m.badge || 'Famille')}</div>
+              </div>
+              <span class="text-xs font-extrabold bg-black/25 px-2.5 py-1 rounded-full text-[#fde047]">
+                ${bought.length} acheté${bought.length > 1 ? 's' : ''}
+              </span>
+            </div>
+
+            <!-- Onglets internes de la carte -->
+            <div class="grid grid-cols-2 border-b border-emerald-100 bg-emerald-50/40 text-xs font-extrabold">
+              <button
+                type="button"
+                onclick="setMemberGiftTab('${m.id}', 'wishes')"
+                class="py-2.5 px-2 text-center transition ${currentTab === 'wishes' ? 'bg-white text-[#14532d] border-b-2 border-[#14532d]' : 'text-neutral-500 hover:text-emerald-900'}">
+                ✨ Souhaits (${wishes.length})
+              </button>
+              <button
+                type="button"
+                onclick="setMemberGiftTab('${m.id}', 'bought')"
+                class="py-2.5 px-2 text-center transition ${currentTab === 'bought' ? 'bg-white text-[#dc2626] border-b-2 border-[#dc2626]' : 'text-neutral-500 hover:text-[#dc2626]'}">
+                🔒 Achetés (${bought.length})
+              </button>
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              ${bodyHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. ALBUM SOUVENIRS (GALERIE, AJOUT FICHIER/URL & SUPPRESSION)
+    // =========================================================================
+    window.handleAddPhotoForm = function(e) {
+      e.preventDefault();
+      const title = document.getElementById('photo-title-input').value.trim() || 'Souvenir de Noël 2026';
+      const caption = document.getElementById('photo-caption-input').value.trim() || 'Ajouté en direct chez Tickette';
+      const fileInput = document.getElementById('photo-file-input');
+      const urlInput = document.getElementById('photo-url-input').value.trim();
+      const file = fileInput.files && fileInput.files[0];
+      const rotations = ['-1.5deg', '1deg', '-1deg', '1.5deg'];
+      const rotate = rotations[Math.floor(Math.random() * rotations.length)];
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          appState.photos.unshift({
+            id: 'p_' + Date.now(),
+            src: evt.target.result,
+            title,
+            caption,
+            rotate
+          });
+          saveState();
+          renderAlbum();
+          e.target.reset();
+          showToast('Photo ajoutée à l’album !');
+        };
+        reader.readAsDataURL(file);
+      } else if (urlInput) {
+        appState.photos.unshift({
+          id: 'p_' + Date.now(),
+          src: urlInput,
+          title,
+          caption,
+          rotate
+        });
+        saveState();
+        renderAlbum();
+        e.target.reset();
+        showToast('Photo ajoutée via URL !');
+      } else {
+        showToast('Choisissez un fichier image ou collez un lien URL');
+      }
+    };
+
+    window.deletePhoto = function(photoId) {
+      appState.photos = appState.photos.filter(p => p.id !== photoId);
+      saveState();
+      renderAlbum();
+      showToast('Photo supprimée de l’album');
+    };
+
+    function renderAlbum() {
+      const grid = document.getElementById('album-grid');
+      if (!grid) return;
+
+      if (appState.photos.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full tv-card rounded-3xl p-10 text-center space-y-2">
+            <div class="text-3xl">📸</div>
+            <div class="font-editorial text-lg font-bold text-[#14532d]">Aucune photo dans l’album pour le moment</div>
+            <p class="text-xs text-neutral-500">Utilisez le formulaire ci-dessus pour ajouter vos souvenirs de Noël.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = appState.photos.map(p => `
+        <div class="polaroid-frame rounded-2xl relative group" style="transform: rotate(${escapeHtml(p.rotate || '0deg')})">
+          <button
+            type="button"
+            onclick="deletePhoto('${p.id}')"
+            title="Supprimer cette photo"
+            aria-label="Supprimer cette photo"
+            class="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-black/65 hover:bg-[#dc2626] text-white flex items-center justify-center text-xs font-extrabold shadow-md backdrop-blur-sm opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition">
+            ✕
+          </button>
+          <div class="aspect-[4/3] overflow-hidden rounded-xl bg-emerald-950 mb-3">
+            <img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.title)}" onerror="this.src='https://placehold.co/600x450/14532d/fde047?text=${encodeURIComponent(p.title)}'" class="w-full h-full object-cover" />
+          </div>
+          <div class="px-1">
+            <div class="text-[10px] font-black uppercase tracking-widest text-[#15803d]">🎄 ARCHIVE CANAL TICKETTE</div>
+            <h4 class="font-editorial text-lg font-bold text-[#0f1713]">${escapeHtml(p.title)}</h4>
+            <p class="text-xs text-neutral-600 mt-0.5">${escapeHtml(p.caption)}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // EXPORT / IMPORT / RÉINITIALISATION
+    // =========================================================================
+    window.openDataModal = function() {
+      const box = document.getElementById('export-json-box');
+      if (box) {
+        box.setAttribute('readonly', 'readonly');
+        box.value = JSON.stringify(appState);
+      }
+      openModal('modal-data');
+    };
+
+    window.copyExportData = function() {
+      const box = document.getElementById('export-json-box');
+      if (!box) return;
+      box.select();
+      document.execCommand('copy');
+      showToast('Code de sauvegarde copié !');
+    };
+
+    window.importFromPrompt = function() {
+      const box = document.getElementById('export-json-box');
+      if (!box) return;
+      if (box.hasAttribute('readonly')) {
+        box.removeAttribute('readonly');
+        box.value = '';
+        box.placeholder = 'Collez ici le code reçu puis cliquez à nouveau sur Importer...';
+        box.focus();
+        return;
+      }
+      try {
+        const parsed = JSON.parse(box.value);
+        if (parsed && Array.isArray(parsed.members)) {
+          appState = { ...cloneDefaultState(), ...parsed };
+          saveState();
+          renderAll();
+          closeModal('modal-data');
+          showToast('Données importées avec succès !');
+        } else {
+          showToast('Code invalide');
+        }
+      } catch (err) {
+        showToast('Code invalide');
+      }
+    };
+
+    window.resetAllData = function() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      appState = cloneDefaultState();
+      unlockedSpoilers = {};
+      activeGiftTab = {};
+      saveState();
+      renderAll();
+      closeModal('modal-data');
+      showToast('Site réinitialisé avec les données d’origine');
+    };
+
+    function renderAll() {
+      renderPresence();
+      populateChefSelect();
+      renderMeals();
+      renderGifts();
+      renderAlbum();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initCountdown();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
