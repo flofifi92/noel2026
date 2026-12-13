@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noël 2026 chez Tickette — Édition Spéciale</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f4f9f5;
+      color: #14291c;
+    }
+    .font-editorial {
+      font-family: 'Fredoka', cursive, sans-serif;
+    }
+    .tv-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .tv-card {
+      background: #ffffff;
+      border: 1px solid #d1fae5;
+      box-shadow: 0 10px 25px -8px rgba(20, 83, 45, 0.12);
+    }
+    @keyframes pulseLive {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+    .live-dot {
+      animation: pulseLive 1.4s infinite ease-in-out;
+    }
+    @keyframes twinkleGlow {
+      0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px currentColor); }
+      50% { opacity: 0.45; filter: none; }
+    }
+    .bulb-a { animation: twinkleGlow 1.8s infinite ease-in-out; }
+    .bulb-b { animation: twinkleGlow 1.8s infinite ease-in-out 0.9s; }
+    .star-twinkle { animation: twinkleGlow 2.4s infinite ease-in-out; }
+    @keyframes shakeGate {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .shake-gate { animation: shakeGate 0.4s ease-in-out; }
+    .nice-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+    .nice-scroll::-webkit-scrollbar-track { background: #ecfdf5; border-radius: 9999px; }
+    .nice-scroll::-webkit-scrollbar-thumb { background: #6ee7b7; border-radius: 9999px; }
+    .nice-scroll::-webkit-scrollbar-thumb:hover { background: #10b981; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast de notification -->
+  <div id="toast" class="fixed top-16 right-4 bg-[#14532d] text-white border-2 border-[#eab308] px-4 py-3 rounded-full shadow-2xl text-xs font-extrabold flex items-center gap-2 transform -translate-y-24 opacity-0 transition-all duration-300 z-50">
+    <span class="text-[#fde047]">🎄</span>
+    <span id="toast-msg">Enregistré</span>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- ÉCRAN DE PROTECTION PAR MOT DE PASSE (78350)                            -->
+  <!-- ======================================================================= -->
+  <div id="auth-gate" class="fixed inset-0 z-50 bg-gradient-to-br from-[#0f291c] via-[#14532d] to-[#0f1713] tv-pattern flex items-center justify-center p-4">
+    <div id="auth-card" class="bg-white rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl border-4 border-[#eab308] text-center space-y-5 relative overflow-hidden">
+      <div class="inline-flex items-center gap-2 bg-[#dc2626] text-white text-[11px] font-black uppercase tracking-widest px-3.5 py-1 rounded-full shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-white live-dot"></span>
+        <span>Accès Privé Famille</span>
+      </div>
+      <div class="space-y-1.5">
+        <div class="text-4xl">🎄🦌✨</div>
+        <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-[#14532d]">Noël 2026 chez Tickette</h1>
+        <p class="text-xs sm:text-sm text-neutral-600 font-semibold">
+          Entrez le code familial pour accéder au programme, aux menus et à la hotte secrète.
+        </p>
+      </div>
+      <form onsubmit="handleUnlockSite(event)" class="space-y-3">
+        <input
+          type="password"
+          id="family-password-input"
+          inputmode="numeric"
+          autocomplete="off"
+          placeholder="Code d’accès (ex: •••••)"
+          class="w-full text-center text-lg font-black tracking-[0.35em] px-4 py-3 rounded-2xl border-2 border-emerald-300 bg-emerald-50/50 text-[#14532d] focus:outline-none focus:border-[#15803d]"
+          required
+        />
+        <div id="auth-error-msg" class="hidden text-xs font-extrabold text-[#dc2626]">
+          ❌ Code incorrect, réessayez !
+        </div>
+        <button type="submit" class="w-full bg-[#14532d] hover:bg-[#166534] text-white font-extrabold text-sm py-3.5 rounded-full shadow-lg transition cursor-pointer">
+          🔓 Entrer chez Tickette
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- GUIRLANDE LUMINEUSE EN HAUT DE L'ÉCRAN                                  -->
+  <!-- ======================================================================= -->
+  <div class="w-full bg-[#0f291c] overflow-hidden border-b border-emerald-800/80 select-none">
+    <svg class="w-full h-7 block" viewBox="0 0 1200 32" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,4 Q75,20 150,4 T300,4 T450,4 T600,4 T750,4 T900,4 T1050,4 T1200,4" fill="none" stroke="#15803d" stroke-width="2.5" />
+      <circle cx="75" cy="14" r="5" fill="#ef4444" color="#ef4444" class="bulb-a" />
+      <circle cx="150" cy="7" r="5" fill="#facc15" color="#facc15" class="bulb-b" />
+      <circle cx="225" cy="14" r="5" fill="#22c55e" color="#22c55e" class="bulb-a" />
+      <circle cx="300" cy="7" r="5" fill="#38bdf8" color="#38bdf8" class="bulb-b" />
+      <circle cx="375" cy="14" r="5" fill="#ef4444" color="#ef4444" class="bulb-a" />
+      <circle cx="450" cy="7" r="5" fill="#facc15" color="#facc15" class="bulb-b" />
+      <circle cx="525" cy="14" r="5" fill="#22c55e" color="#22c55e" class="bulb-a" />
+      <circle cx="600" cy="7" r="5" fill="#ef4444" color="#ef4444" class="bulb-b" />
+      <circle cx="675" cy="14" r="5" fill="#facc15" color="#facc15" class="bulb-a" />
+      <circle cx="750" cy="7" r="5" fill="#22c55e" color="#22c55e" class="bulb-b" />
+      <circle cx="825" cy="14" r="5" fill="#38bdf8" color="#38bdf8" class="bulb-a" />
+      <circle cx="900" cy="7" r="5" fill="#ef4444" color="#ef4444" class="bulb-b" />
+      <circle cx="975" cy="14" r="5" fill="#facc15" color="#facc15" class="bulb-a" />
+      <circle cx="1050" cy="7" r="5" fill="#22c55e" color="#22c55e" class="bulb-b" />
+      <circle cx="1125" cy="14" r="5" fill="#ef4444" color="#ef4444" class="bulb-a" />
+    </svg>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- EN-TÊTE & HÉROS ÉDITORIAL (ESPRIT CLASSIQUE & CANAL+)                   -->
+  <!-- ======================================================================= -->
+  <header class="bg-gradient-to-br from-[#0f291c] via-[#14532d] to-[#166534] text-white tv-pattern border-b-4 border-[#eab308] shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6">
+      <!-- Barre supérieure Canal+ / Synchronisation -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="bg-black text-white font-black text-xs sm:text-sm tracking-tight px-3 py-1 rounded-lg border border-white/25 shadow">
+            CANAL <span class="text-[#fde047]">TICKETTE+</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 bg-[#dc2626] text-white font-extrabold text-[11px] uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-white live-dot"></span>
+            <span>Édition Spéciale</span>
+          </span>
+          <span id="sync-status-badge" class="inline-flex items-center gap-1.5 bg-emerald-950/90 border border-emerald-600/70 text-emerald-200 font-extrabold text-[11px] uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
+            <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-[#facc15] live-dot"></span>
+            <span id="sync-status-text">Connexion en cours...</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="playCanalJingle()" title="Jingle d’antenne" class="bg-white/10 hover:bg-white/20 text-[#fde047] border border-white/20 text-xs font-extrabold px-3 py-1.5 rounded-full transition cursor-pointer">
+            🎺 Jingle
+          </button>
+          <button type="button" onclick="openDataModal()" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-extrabold px-3.5 py-1.5 rounded-full transition cursor-pointer">
+            💾 Partager / Sauvegarder
+          </button>
+          <button type="button" onclick="lockSite()" title="Verrouiller l’accès" class="bg-black/30 hover:bg-[#dc2626] text-white/90 hover:text-white border border-white/15 text-xs font-extrabold px-3 py-1.5 rounded-full transition cursor-pointer">
+            🔒
+          </button>
+        </div>
+      </div>
+
+      <!-- Titre principal & Compte à rebours -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <!-- Illustration Sapin de Noël SVG -->
+          <div class="hidden sm:flex w-16 h-16 rounded-2xl bg-emerald-950/60 border border-emerald-400/30 items-center justify-center shrink-0 shadow-inner">
+            <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <polygon points="32,6 16,26 24,26 12,42 22,42 10,54 54,54 42,42 52,42 40,26 48,26" fill="#22c55e" stroke="#dcfce7" stroke-width="1.5" stroke-linejoin="round"/>
+              <rect x="28" y="54" width="8" height="7" rx="1.5" fill="#92400e"/>
+              <polygon points="32,2 34,7 39,7 35,10 36,15 32,12 28,15 29,10 25,7 30,7" fill="#facc15" class="star-twinkle"/>
+              <circle cx="27" cy="24" r="2.3" fill="#ef4444"/>
+              <circle cx="37" cy="33" r="2.3" fill="#facc15"/>
+              <circle cx="23" cy="46" r="2.5" fill="#38bdf8"/>
+              <circle cx="40" cy="48" r="2.5" fill="#ef4444"/>
+            </svg>
+          </div>
+          <div class="space-y-1">
+            <div class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#fde047]">
+              ✨ Du Jeudi 24 au Dimanche 27 Décembre 2026
+            </div>
+            <h1 class="font-editorial text-3xl sm:text-5xl font-bold tracking-tight text-white drop-shadow">
+              Noël 2026 chez Tickette
+            </h1>
+            <p class="text-xs sm:text-sm text-emerald-100 font-semibold max-w-2xl">
+              Grille des présences, brigade des fourneaux, hotte anti-spoil et souvenirs de famille en direct.
+            </p>
+          </div>
+        </div>
+
+        <!-- Compte à rebours vers le Réveillon -->
+        <div class="bg-[#0f291c]/90 border-2 border-[#eab308]/80 rounded-3xl p-4 sm:px-5 shadow-xl shrink-0">
+          <div id="countdown-label" class="flex items-center justify-center gap-2 text-[11px] font-black uppercase tracking-wider text-[#fde047] mb-2">
+            <span>🦌 Coup d’envoi du Réveillon (24 Déc. • 19h00)</span>
+          </div>
+          <div id="countdown-digits" class="grid grid-cols-4 gap-2 text-center">
+            <div class="bg-[#14532d] border border-emerald-600/60 rounded-2xl px-3 py-2 min-w-[62px]">
+              <div id="cd-days" class="font-editorial text-xl sm:text-2xl font-bold text-white">--</div>
+              <div class="text-[10px] font-extrabold uppercase text-emerald-200">Jours</div>
+            </div>
+            <div class="bg-[#14532d] border border-emerald-600/60 rounded-2xl px-3 py-2 min-w-[62px]">
+              <div id="cd-hours" class="font-editorial text-xl sm:text-2xl font-bold text-white">--</div>
+              <div class="text-[10px] font-extrabold uppercase text-emerald-200">Heures</div>
+            </div>
+            <div class="bg-[#14532d] border border-emerald-600/60 rounded-2xl px-3 py-2 min-w-[62px]">
+              <div id="cd-mins" class="font-editorial text-xl sm:text-2xl font-bold text-white">--</div>
+              <div class="text-[10px] font-extrabold uppercase text-emerald-200">Min</div>
+            </div>
+            <div class="bg-[#14532d] border border-emerald-600/60 rounded-2xl px-3 py-2 min-w-[62px]">
+              <div id="cd-secs" class="font-editorial text-xl sm:text-2xl font-bold text-[#fde047]">--</div>
+              <div class="text-[10px] font-extrabold uppercase text-emerald-200">Sec</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- NAVIGATION PAR ONGLETS                                                  -->
+  <!-- ======================================================================= -->
+  <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-emerald-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto nice-scroll">
+      <button type="button" data-tab="presence" onclick="switchTab('presence')" class="nav-tab bg-[#14532d] text-white shadow-sm px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer">
+        📅 Grille des Présences
+      </button>
+      <button type="button" data-tab="meals" onclick="switchTab('meals')" class="nav-tab text-emerald-950 hover:bg-emerald-50 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer">
+        🍽️ Coulisses de la Cantine
+      </button>
+      <button type="button" data-tab="gifts" onclick="switchTab('gifts')" class="nav-tab text-emerald-950 hover:bg-emerald-50 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer">
+        🎁 Hotte Top-Secrète
+      </button>
+      <button type="button" data-tab="album" onclick="switchTab('album')" class="nav-tab text-emerald-950 hover:bg-emerald-50 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer">
+        📸 Album Souvenirs
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======================================================================= -->
+  <!-- CONTENU PRINCIPAL : LES 4 ONGLETS                                       -->
+  <!-- ======================================================================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
+    <!-- ONGLET 1 : GRILLE DES PRÉSENCES -->
+    <section id="panel-presence" class="tab-panel space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-white p-5 rounded-3xl border border-emerald-200 shadow-sm">
+        <div>
+          <h2 class="font-editorial text-2xl font-bold text-[#14532d]">📅 Grille des Programmes & Présences</h2>
+          <p class="text-xs sm:text-sm text-neutral-600 font-semibold">
+            Cliquez sur chaque créneau repas pour indiquer qui sera à table chez Tickette (du 24 Midi au 27 Midi).
+          </p>
+        </div>
+        <form onsubmit="handleAddMember(event)" class="flex items-center gap-2">
+          <input type="text" id="new-member-name" required placeholder="Prénom d’un invité..." class="text-xs sm:text-sm px-4 py-2.5 rounded-full border-2 border-emerald-200 bg-emerald-50/40 focus:outline-none focus:border-[#166534]" />
+          <button type="submit" class="bg-[#14532d] hover:bg-[#166534] text-white text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-full shadow-sm whitespace-nowrap transition cursor-pointer">
+            + Ajouter
+          </button>
+        </form>
+      </div>
+
+      <div class="tv-card rounded-3xl overflow-hidden">
+        <div class="overflow-x-auto nice-scroll">
+          <table class="w-full min-w-[1650px] border-collapse text-left">
+            <thead>
+              <tr class="bg-[#14532d] text-white text-xs uppercase tracking-wider">
+                <th class="py-4 px-5 sticky left-0 bg-[#14532d] z-20 border-r border-emerald-700 min-w-[190px]">
+                  Invité(e)
+                </th>
+                <th class="py-4 px-5 text-center border-r border-emerald-700 min-w-[195px] whitespace-nowrap">
+                  Jeudi 24 Déc. — Midi
+                </th>
+                <th class="py-4 px-5 text-center border-r border-emerald-700 bg-[#991b1b] text-[#fde047] min-w-[195px] whitespace-nowrap">
+                  ⭐ Jeudi 24 — Réveillon
+                </th>
+                <th class="py-4 px-5 text-center border-r border-emerald-700 bg-[#991b1b] text-[#fde047] min-w-[195px] whitespace-nowrap">
+                  🎄 Vendredi 25 — Midi
+                </th>
+                <th class="py-4 px-5 text-center border-r border-emerald-700 min-w-[195px] whitespace-nowrap">
+                  Vendredi 25 Déc. — Soir
+                </th>
+                <th class="py-4 px-5 text-center border-r border-emerald-700 min-w-[195px] whitespace-nowrap">
+                  Samedi 26 Déc. — Midi
+                </th>
+                <th class="py-4 px-5 text-center border-r border-emerald-700 min-w-[195px] whitespace-nowrap">
+                  Samedi 26 Déc. — Soir
+                </th>
+                <th class="py-4 px-5 text-center border-r border-emerald-700 min-w-[195px] whitespace-nowrap">
+                  Dimanche 27 Déc. — Midi
+                </th>
+                <th class="py-4 px-5 text-center min-w-[125px] whitespace-nowrap">
+                  Total Repas
+                </th>
+              </tr>
+            </thead>
+            <tbody id="presence-tbody" class="divide-y divide-emerald-100"></tbody>
+            <tfoot>
+              <tr id="presence-tfoot" class="bg-[#0f291c] text-white text-xs font-extrabold"></tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 2 : COULISSES DE LA CANTINE (REPAS) -->
+    <section id="panel-meals" class="tab-panel hidden space-y-6">
+      <div class="bg-white p-5 rounded-3xl border border-emerald-200 shadow-sm space-y-4">
+        <div>
+          <h2 class="font-editorial text-2xl font-bold text-[#14532d]">🍽️ Coulisses de la Cantine & Brigade des Fourneaux</h2>
+          <p class="text-xs sm:text-sm text-neutral-600 font-semibold">
+            Organisez les menus, répartissez qui prépare quoi et cliquez sur les badges pour passer un plat de « Idée » à « Validé » puis « Prêt ».
+          </p>
+        </div>
+
+        <form onsubmit="handleAddDish(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 bg-emerald-50/50 p-3.5 rounded-2xl border border-emerald-100">
+          <select id="dish-slot" class="text-xs sm:text-sm px-3.5 py-2.5 rounded-full border border-emerald-200 bg-white font-bold text-[#14532d]">
+            <option value="24 Soir (Réveillon)">24 Soir (Réveillon)</option>
+            <option value="25 Midi (Déjeuner de Noël)">25 Midi (Déjeuner de Noël)</option>
+            <option value="25 Soir">25 Soir</option>
+            <option value="26 Midi">26 Midi</option>
+            <option value="26 Soir">26 Soir</option>
+            <option value="27 Midi">27 Midi</option>
+          </select>
+          <select id="dish-cat" class="text-xs sm:text-sm px-3.5 py-2.5 rounded-full border border-emerald-200 bg-white font-bold text-neutral-800">
+            <option value="🥂 Boissons/Apéro">🥂 Boissons/Apéro</option>
+            <option value="🦪 Entrée">🦪 Entrée</option>
+            <option value="🍗 Plat">🍗 Plat</option>
+            <option value="🧀 Fromages">🧀 Fromages</option>
+            <option value="🍰 Dessert">🍰 Dessert</option>
+          </select>
+          <input type="text" id="dish-name" required placeholder="Intitulé du plat ou boisson..." class="lg:col-span-2 text-xs sm:text-sm px-4 py-2.5 rounded-full border border-emerald-200 bg-white focus:outline-none focus:border-[#166534]" />
+          <div class="flex gap-2">
+            <select id="dish-chef" class="flex-1 text-xs sm:text-sm px-3 py-2.5 rounded-full border border-emerald-200 bg-white font-bold text-neutral-800"></select>
+            <button type="submit" class="bg-[#14532d] hover:bg-[#166534] text-white text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-full shadow-sm whitespace-nowrap transition cursor-pointer">
+              + Ajouter
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="meals-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ONGLET 3 : HOTTE TOP-SECRÈTE (CADEAUX ANTI-SPOIL) -->
+    <section id="panel-gifts" class="tab-panel hidden space-y-6">
+      <div class="bg-white p-5 rounded-3xl border border-emerald-200 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1">
+          <h2 class="font-editorial text-2xl font-bold text-[#14532d]">🎁 Hotte Top-Secrète & Bouclier Anti-Spoil</h2>
+          <p class="text-xs sm:text-sm text-neutral-600 font-semibold">
+            Notez vos souhaits (avec photo si vous voulez !) et cochez ce qui est déjà acheté pour les autres sans vous spoiler.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 bg-emerald-50 px-4 py-2.5 rounded-2xl border border-emerald-200">
+          <label for="spoiler-identity-select" class="text-xs font-extrabold text-[#14532d]">🛡️ Je suis :</label>
+          <select id="spoiler-identity-select" onchange="setViewerIdentity(this.value)" class="text-xs sm:text-sm px-3 py-1.5 rounded-full border border-emerald-300 bg-white font-extrabold text-[#14532d]"></select>
+          <button type="button" onclick="lockAllSpoilers()" class="bg-[#0f291c] hover:bg-black text-[#fde047] text-xs font-extrabold px-3.5 py-1.5 rounded-full transition cursor-pointer">
+            🔒 Tout reverrouiller
+          </button>
+        </div>
+      </div>
+
+      <div id="gifts-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ONGLET 4 : ALBUM SOUVENIRS -->
+    <section id="panel-album" class="tab-panel hidden space-y-6">
+      <div class="bg-white p-5 rounded-3xl border border-emerald-200 shadow-sm space-y-4">
+        <div>
+          <h2 class="font-editorial text-2xl font-bold text-[#14532d]">📸 Album Souvenirs & Archives Canal Tickette</h2>
+          <p class="text-xs sm:text-sm text-neutral-600 font-semibold">
+            Ajoutez vos photos en haute résolution (stockées dans le cloud familial) et téléchargez celles de toute la famille en un clic.
+          </p>
+        </div>
+
+        <form onsubmit="handleAddPhotoForm(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 bg-emerald-50/50 p-3.5 rounded-2xl border border-emerald-100">
+          <input type="text" id="photo-title-input" required placeholder="Titre de la photo..." class="text-xs sm:text-sm px-4 py-2.5 rounded-full border border-emerald-200 bg-white focus:outline-none focus:border-[#166534]" />
+          <input type="text" id="photo-caption-input" placeholder="Légende / anecdote..." class="text-xs sm:text-sm px-4 py-2.5 rounded-full border border-emerald-200 bg-white focus:outline-none focus:border-[#166534]" />
+          <label class="cursor-pointer inline-flex items-center justify-center gap-2 bg-white hover:bg-emerald-100 text-[#14532d] border-2 border-dashed border-emerald-300 text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-full transition">
+            <span>📷 Choisir une photo</span>
+            <input type="file" id="photo-file-input" accept="image/*" class="hidden" />
+          </label>
+          <div class="flex gap-2">
+            <input type="url" id="photo-url-input" placeholder="Ou lien image URL..." class="flex-1 min-w-0 text-xs px-3.5 py-2.5 rounded-full border border-emerald-200 bg-white focus:outline-none focus:border-[#166534]" />
+            <button type="submit" class="bg-[#14532d] hover:bg-[#166534] text-white text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-full shadow-sm whitespace-nowrap transition cursor-pointer">
+              Publier
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="album-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-2"></div>
+    </section>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- MODALE VISIONNEUSE PHOTO CADEAU / ALBUM                                 -->
+  <!-- ======================================================================= -->
+  <div id="modal-gift-photo" onclick="if(event.target===this) closeModal('modal-gift-photo')" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border-4 border-[#eab308] space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <h3 id="modal-gift-photo-title" class="font-editorial text-xl font-bold text-[#14532d] truncate">Aperçu</h3>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="downloadCurrentModalPhoto()" class="bg-[#14532d] hover:bg-[#166534] text-white text-xs font-extrabold px-3.5 py-2 rounded-full shadow-sm transition cursor-pointer">
+            ⬇️ Télécharger
+          </button>
+          <button type="button" onclick="closeModal('modal-gift-photo')" class="w-9 h-9 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-black transition cursor-pointer">
+            ✕
+          </button>
+        </div>
+      </div>
+      <div class="bg-emerald-950 rounded-2xl overflow-hidden flex items-center justify-center max-h-[70vh]">
+        <img id="modal-gift-photo-img" src="" alt="Aperçu agrandi" class="max-h-[70vh] w-auto object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODALE PARTAGER / SAUVEGARDER                                           -->
+  <!-- ======================================================================= -->
+  <div id="modal-data" onclick="if(event.target===this) closeModal('modal-data')" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border-4 border-[#14532d] space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-editorial text-xl font-bold text-[#14532d]">💾 Sauvegarde & Synchronisation Famille</h3>
+        <button type="button" onclick="closeModal('modal-data')" class="w-8 h-8 rounded-full bg-neutral-100 hover:bg-neutral-200 font-black text-neutral-700 cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-neutral-600 font-semibold">
+        Toutes vos modifications sont synchronisées en temps réel avec Firebase. Vous pouvez également copier ou restaurer une sauvegarde JSON ci-dessous :
+      </p>
+      <textarea id="export-textarea" rows="6" class="w-full text-xs font-mono p-3 rounded-2xl border border-emerald-200 bg-emerald-50/40 focus:outline-none"></textarea>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="copyExportCode()" class="bg-[#14532d] hover:bg-[#166534] text-white text-xs font-extrabold px-4 py-2.5 rounded-full transition cursor-pointer">
+            📋 Copier la sauvegarde
+          </button>
+          <button type="button" onclick="importExportCode()" class="bg-[#eab308] hover:bg-amber-400 text-[#0f291c] text-xs font-extrabold px-4 py-2.5 rounded-full transition cursor-pointer">
+            📥 Restaurer ce JSON
+          </button>
+        </div>
+        <button type="button" onclick="resetDemoData()" class="text-xs font-extrabold text-[#dc2626] hover:underline px-2 py-1 cursor-pointer">
+          Réinitialiser par défaut
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- PIED DE PAGE                                                            -->
+  <!-- ======================================================================= -->
+  <footer class="bg-[#0f291c] text-emerald-200 text-xs py-5 px-4 text-center border-t border-emerald-800 mt-auto">
+    <p class="font-bold">🎄 Noël 2026 chez Tickette • Édition Spéciale Famille • 24 – 27 Décembre 2026 🦌</p>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- SCRIPT APPLICATIF + FIREBASE REALTIME DATABASE & STORAGE                -->
+  <!-- ======================================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+    import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-database.js";
+    import { getStorage, ref as sRef, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-storage.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD_AHsc7arIYY9kQ06SkUjkXWrxm29awWw",
+      authDomain: "noel-tickette-2026.firebaseapp.com",
+      databaseURL: "https://noel-tickette-2026-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "noel-tickette-2026",
+      storageBucket: "noel-tickette-2026.firebasestorage.app",
+      messagingSenderId: "365857583028",
+      appId: "1:365857583028:web:986750f7b80f0ded594ce1"
+    };
+
+    const STORAGE_KEY = 'noel_tickette_2026_v3';
+    const AUTH_KEY = 'noel_tickette_unlocked_78350';
+    const FAMILY_CODE = '78350';
+
+    let db = null;
+    let storage = null;
+    let stateRef = null;
+    let firebaseReady = false;
+    let initialRemoteChecked = false;
+    let currentModalPhoto = { src: '', title: '' };
+    let audioCtx = null;
+
+    const PRESENCE_SLOTS = [
+      { id: '24_midi', label: '24 Midi' },
+      { id: '24_soir', label: '24 Soir' },
+      { id: '25_midi', label: '25 Midi' },
+      { id: '25_soir', label: '25 Soir' },
+      { id: '26_midi', label: '26 Midi' },
+      { id: '26_soir', label: '26 Soir' },
+      { id: '27_midi', label: '27 Midi' }
+    ];
+
+    const MEAL_SLOTS = [
+      '24 Soir (Réveillon)',
+      '25 Midi (Déjeuner de Noël)',
+      '25 Soir',
+      '26 Midi',
+      '26 Soir',
+      '27 Midi'
+    ];
+
+    const DEFAULT_STATE = {
+      members: [
+        { id: 'tickette', name: 'Tickette', avatar: '19059.jpg', color: '#dc2626', presence: { '24_midi': true, '24_soir': true, '25_midi': true, '25_soir': true, '26_midi': true, '26_soir': true, '27_midi': true } },
+        { id: 'papa', name: 'Papa', avatar: '19061.jpg', color: '#166534', presence: { '24_midi': true, '24_soir': true, '25_midi': true, '25_soir': true, '26_midi': true, '26_soir': true, '27_midi': true } },
+        { id: 'tonton', name: 'Tonton', avatar: '19077.jpg', color: '#d97706', presence: { '24_midi': false, '24_soir': true, '25_midi': true, '25_soir': true, '26_midi': true, '26_soir': false, '27_midi': false } },
+        { id: 'tata', name: 'Tata', avatar: '19104.jpg', color: '#059669', presence: { '24_midi': false, '24_soir': true, '25_midi': true, '25_soir': true, '26_midi': true, '26_soir': false, '27_midi': false } },
+        { id: 'camille', name: 'Camille', avatar: '19040.jpg', color: '#0284c7', presence: { '24_midi': true, '24_soir': true, '25_midi': true, '25_soir': true, '26_midi': true, '26_soir': true, '27_midi': true } },
+        { id: 'hugo', name: 'Hugo', avatar: '19055.jpg', color: '#7c3aed', presence: { '24_midi': true, '24_soir': true, '25_midi': true, '25_soir': true, '26_midi': true, '26_soir': true, '27_midi': true } },
+        { id: 'lea', name: 'Léa', avatar: '19054.jpg', color: '#db2777', presence: { '24_midi': true, '24_soir': true, '25_midi': true, '25_soir': true, '26_midi': true, '26_soir': true, '27_midi': true } },
+        { id: 'lucas', name: 'Lucas', avatar: '19060.jpg', color: '#ea580c', presence: { '24_midi': true, '24_soir': true, '25_midi': true, '25_soir': true, '26_midi': true, '26_soir': true, '27_midi': true } }
+      ],
+      dishes: [
+        { id: 'd1', slot: '24 Soir (Réveillon)', category: '🥂 Boissons/Apéro', name: 'Champagne & gougères maison', chef: 'Tickette', status: 'Validé' },
+        { id: 'd2', slot: '24 Soir (Réveillon)', category: '🦪 Entrée', name: 'Huîtres de Cancale & saumon gravlax', chef: 'Papa', status: 'Validé' },
+        { id: 'd3', slot: '24 Soir (Réveillon)', category: '🍰 Dessert', name: 'Bûche glacée marron-mandarine', chef: 'Camille', status: 'Idée' },
+        { id: 'd4', slot: '25 Midi (Déjeuner de Noël)', category: '🍗 Plat', name: 'Chapon fermier rôti aux marrons', chef: 'Tickette', status: 'Validé' },
+        { id: 'd5', slot: '25 Midi (Déjeuner de Noël)', category: '🧀 Fromages', name: 'Plateau de fromages affinés', chef: 'Tonton', status: 'Validé' },
+        { id: 'd6', slot: '26 Midi', category: '🍗 Plat', name: 'Grand brunch des restes & velouté de potimarron', chef: 'Tata', status: 'Idée' }
+      ],
+      gifts: {
+        tickette: {
+          wishes: [
+            { id: 'w1', text: 'Un beau livre sur les jardins botaniques', photo: '' },
+            { id: 'w2', text: 'Écharpe en cachemire vert sapin', photo: '' }
+          ],
+          bought: [
+            { id: 'b1', item: 'Coffret thé & infusions bio', buyer: 'Papa', photo: '' }
+          ]
+        },
+        papa: {
+          wishes: [{ id: 'w3', text: 'Bouteille de Saint-Émilion Grand Cru', photo: '' }],
+          bought: []
+        },
+        tonton: { wishes: [{ id: 'w4', text: 'Vinyle de jazz classique', photo: '' }], bought: [] },
+        tata: { wishes: [{ id: 'w5', text: 'Bougie parfumée feu de bois', photo: '' }], bought: [] },
+        camille: { wishes: [{ id: 'w6', text: 'Appareil photo argentique jetable x2', photo: '' }], bought: [] },
+        hugo: { wishes: [{ id: 'w7', text: 'Jeu de société stratégique', photo: '' }], bought: [] },
+        lea: { wishes: [{ id: 'w8', text: 'Roman graphique illustré', photo: '' }], bought: [] },
+        lucas: { wishes: [{ id: 'w9', text: 'Set Lego Star Wars', photo: '' }], bought: [] }
+      },
+      photos: [
+        { id: 'p1', src: '19059.jpg', title: 'Chez Tickette !', caption: 'Le toast d’ouverture officiel de l’Édition Spéciale.' },
+        { id: 'p2', src: '19040.jpg', title: 'La brigade des cousins', caption: 'Prêts dans l’escalier avant l’arrivée du Père Noël.' },
+        { id: 'p3', src: '19104.jpg', title: 'La grande tablée', caption: 'Toute la famille réunie autour de la nappe rouge.' },
+        { id: 'p4', src: '19055.jpg', title: 'Ouverture des paquets', caption: 'Moment de haute tension sous le sapin.' },
+        { id: 'p5', src: '19060.jpg', title: 'Les yeux qui brillent', caption: 'Quand le papier cadeau résiste encore un peu.' },
+        { id: 'p6', src: '19077.jpg', title: 'Ambiance Réveillon', caption: 'Nœud papillon et coupe de champagne.' }
+      ]
+    };
+
+    let state = loadLocalState();
+    let unlockedSpoilers = new Set();
+    let viewerIdentity = localStorage.getItem('noel_viewer_id') || '';
+
+    function sanitizeState(raw) {
+      const safe = raw && typeof raw === 'object' ? raw : {};
+      const members = Array.isArray(safe.members) && safe.members.length ? safe.members : DEFAULT_STATE.members;
+      const dishes = Array.isArray(safe.dishes) ? safe.dishes : [];
+      const photos = Array.isArray(safe.photos) ? safe.photos : [];
+      const gifts = safe.gifts && typeof safe.gifts === 'object' ? safe.gifts : {};
+      members.forEach(m => {
+        if (!m.presence || typeof m.presence !== 'object') m.presence = {};
+        if (!gifts[m.id]) gifts[m.id] = { wishes: [], bought: [] };
+        if (!Array.isArray(gifts[m.id].wishes)) gifts[m.id].wishes = [];
+        if (!Array.isArray(gifts[m.id].bought)) gifts[m.id].bought = [];
+      });
+      return { members, dishes, gifts, photos };
+    }
+
+    function loadLocalState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return sanitizeState(JSON.parse(saved));
+      } catch (e) {}
+      return sanitizeState(JSON.parse(JSON.stringify(DEFAULT_STATE)));
+    }
+
+    function updateSyncBadge(status, text) {
+      const dot = document.getElementById('sync-status-dot');
+      const label = document.getElementById('sync-status-text');
+      if (!dot || !label) return;
+      label.textContent = text;
+      dot.className = 'w-2 h-2 rounded-full ' + (
+        status === 'live' ? 'bg-[#22c55e] live-dot' :
+        status === 'saving' ? 'bg-[#facc15] live-dot' :
+        'bg-amber-400'
+      );
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      if (firebaseReady && stateRef) {
+        updateSyncBadge('saving', 'Synchronisation...');
+        set(stateRef, state)
+          .then(() => updateSyncBadge('live', 'Synchronisé en direct'))
+          .catch(() => updateSyncBadge('offline', 'Mode local (hors-ligne)'));
+      }
+    }
+
+    function initFirebaseSync() {
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getDatabase(app);
+        storage = getStorage(app);
+        stateRef = ref(db, 'noel2026_tickette/state');
+        firebaseReady = true;
+
+        onValue(stateRef, (snapshot) => {
+          const val = snapshot.val();
+          if (val) {
+            state = sanitizeState(val);
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            renderAll();
+            updateSyncBadge('live', 'Synchronisé en direct');
+          } else if (!initialRemoteChecked) {
+            set(stateRef, state)
+              .then(() => updateSyncBadge('live', 'Synchronisé en direct'))
+              .catch(() => updateSyncBadge('offline', 'Mode local'));
+          }
+          initialRemoteChecked = true;
+        }, () => {
+          updateSyncBadge('offline', 'Mode local');
+        });
+      } catch (e) {
+        updateSyncBadge('offline', 'Mode local');
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // GESTION DU MOT DE PASSE (78350)
+    // -------------------------------------------------------------------------
+    function checkAuthGate() {
+      const gate = document.getElementById('auth-gate');
+      if (!gate) return;
+      if (localStorage.getItem(AUTH_KEY) === 'true') {
+        gate.classList.add('hidden');
+      } else {
+        gate.classList.remove('hidden');
+      }
+    }
+
+    window.handleUnlockSite = function(e) {
+      e.preventDefault();
+      const input = document.getElementById('family-password-input');
+      const err = document.getElementById('auth-error-msg');
+      const card = document.getElementById('auth-card');
+      if (!input) return;
+      if (input.value.trim() === FAMILY_CODE) {
+        localStorage.setItem(AUTH_KEY, 'true');
+        document.getElementById('auth-gate').classList.add('hidden');
+        err.classList.add('hidden');
+        playCanalJingle();
+        showToast('Bienvenue chez Tickette ! 🎄');
+      } else {
+        err.classList.remove('hidden');
+        card.classList.remove('shake-gate');
+        void card.offsetWidth;
+        card.classList.add('shake-gate');
+        input.value = '';
+        input.focus();
+      }
+    };
+
+    window.lockSite = function() {
+      localStorage.removeItem(AUTH_KEY);
+      const gate = document.getElementById('auth-gate');
+      const input = document.getElementById('family-password-input');
+      if (input) input.value = '';
+      if (gate) gate.classList.remove('hidden');
+    };
+
+    // -------------------------------------------------------------------------
+    // UTILITAIRES UI, IMAGES CLOUD & AUDIO
+    // -------------------------------------------------------------------------
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.remove('-translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('-translate-y-24', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2800);
+    }
+
+    function compressImageToBlob(file, maxWidth = 1600, quality = 0.85) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob((blob) => {
+              if (blob) resolve(blob);
+              else reject(new Error('Compression impossible'));
+            }, 'image/jpeg', quality);
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function compressImageToDataUrl(file, maxWidth = 850, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadImageSmart(file, folder = 'album') {
+      if (storage) {
+        try {
+          const hdMax = folder === 'gifts' ? 1200 : 1600;
+          const blob = await compressImageToBlob(file, hdMax, 0.86);
+          const safeName = (file.name || 'photo').replace(/[^a-zA-Z0-9._-]/g, '_');
+          const storagePath = `noel2026_tickette/${folder}/${Date.now()}_${safeName}.jpg`;
+          const fileRef = sRef(storage, storagePath);
+          await uploadBytes(fileRef, blob, { contentType: 'image/jpeg' });
+          const downloadUrl = await getDownloadURL(fileRef);
+          return { url: downloadUrl, storagePath, isCloud: true };
+        } catch (err) {
+          console.warn('Repli sur Realtime Database :', err);
+        }
+      }
+      const fallbackWidth = folder === 'gifts' ? 720 : 950;
+      const dataUrl = await compressImageToDataUrl(file, fallbackWidth, 0.78);
+      return { url: dataUrl, storagePath: '', isCloud: false };
+    }
+
+    window.playCanalJingle = function() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime + i * 0.11);
+          gain.gain.setValueAtTime(0.14, audioCtx.currentTime + i * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.11 + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + i * 0.11);
+          osc.stop(audioCtx.currentTime + i * 0.11 + 0.36);
+        });
+      } catch (e) {}
+    };
+
+    // -------------------------------------------------------------------------
+    // COMPTE À REBOURS
+    // -------------------------------------------------------------------------
+    function initCountdown() {
+      function tick() {
+        const now = new Date();
+        let target = new Date(2026, 11, 24, 19, 0, 0);
+        if (now > new Date(2026, 11, 27, 18, 0, 0)) {
+          target = new Date(now.getFullYear() + 1, 11, 24, 19, 0, 0);
+        }
+        const diff = target - now;
+        const labelEl = document.getElementById('countdown-label');
+        const digitsEl = document.getElementById('countdown-digits');
+
+        if (diff <= 0) {
+          if (labelEl) labelEl.innerHTML = '<span>🎉 C’EST NOËL CHEZ TICKETTE !</span>';
+          if (digitsEl) {
+            digitsEl.innerHTML = '<div class="col-span-4 py-2 text-center font-editorial text-lg text-[#fde047]">🥂 Joyeux Noël à toute la famille !</div>';
+          }
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        const dEl = document.getElementById('cd-days');
+        const hEl = document.getElementById('cd-hours');
+        const mEl = document.getElementById('cd-mins');
+        const sEl = document.getElementById('cd-secs');
+        if (dEl) dEl.textContent = String(days).padStart(2, '0');
+        if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+        if (mEl) mEl.textContent = String(mins).padStart(2, '0');
+        if (sEl) sEl.textContent = String(secs).padStart(2, '0');
+      }
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    // -------------------------------------------------------------------------
+    // NAVIGATION PAR ONGLETS
+    // -------------------------------------------------------------------------
+    window.switchTab = function(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const activePanel = document.getElementById('panel-' + tabName);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.className = 'nav-tab bg-[#14532d] text-white shadow-sm px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer';
+        } else {
+          btn.className = 'nav-tab text-emerald-950 hover:bg-emerald-50 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer';
+        }
+      });
+    };
+
+    // -------------------------------------------------------------------------
+    // ONGLET 1 : GRILLE DES PRÉSENCES
+    // -------------------------------------------------------------------------
+    function renderPresence() {
+      const tbody = document.getElementById('presence-tbody');
+      const tfoot = document.getElementById('presence-tfoot');
+      if (!tbody || !tfoot) return;
+
+      const slotTotals = {};
+      PRESENCE_SLOTS.forEach(s => slotTotals[s.id] = 0);
+
+      tbody.innerHTML = state.members.map(m => {
+        let memberTotal = 0;
+        const cells = PRESENCE_SLOTS.map(slot => {
+          const present = Boolean(m.presence && m.presence[slot.id]);
+          if (present) {
+            memberTotal++;
+            slotTotals[slot.id]++;
+          }
+          return `
+            <td class="py-3 px-4 text-center border-r border-emerald-100">
+              <button
+                type="button"
+                onclick="togglePresence('${escapeHtml(m.id)}', '${slot.id}')"
+                class="w-full py-2 px-3 rounded-2xl text-xs font-extrabold transition cursor-pointer ${
+                  present
+                    ? 'bg-[#dcfce7] text-[#14532d] border-2 border-[#22c55e] shadow-xs'
+                    : 'bg-neutral-50 text-neutral-400 border border-neutral-200 hover:bg-emerald-50/60'
+                }"
+              >
+                ${present ? '✅ Présent' : '— Absent'}
+              </button>
+            </td>
+          `;
+        }).join('');
+
+        return `
+          <tr class="hover:bg-emerald-50/40 transition">
+            <td class="py-3 px-5 sticky left-0 bg-white z-10 border-r border-emerald-200">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-full overflow-hidden border-2 shrink-0 flex items-center justify-center text-white font-black text-xs" style="border-color: ${escapeHtml(m.color || '#166534')}; background-color: ${escapeHtml(m.color || '#166534')}">
+                    ${m.avatar ? `<img src="${escapeHtml(m.avatar)}" alt="${escapeHtml(m.name)}" class="w-full h-full object-cover" onerror="this.style.display='none'" />` : escapeHtml(m.name.slice(0, 2).toUpperCase())}
+                  </div>
+                  <span class="font-extrabold text-sm text-[#14291c]">${escapeHtml(m.name)}</span>
+                </div>
+                <button type="button" onclick="removeMember('${escapeHtml(m.id)}')" title="Retirer" class="text-neutral-300 hover:text-[#dc2626] text-xs font-black px-1.5 py-1 rounded-full transition cursor-pointer">✕</button>
+              </div>
+            </td>
+            ${cells}
+            <td class="py-3 px-4 text-center font-editorial font-bold text-sm text-[#14532d]">
+              ${memberTotal} / ${PRESENCE_SLOTS.length}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tfoot.innerHTML = `
+        <td class="py-3.5 px-5 sticky left-0 bg-[#0f291c] z-10 border-r border-emerald-800 uppercase tracking-wider">
+          👥 Total à table
+        </td>
+        ${PRESENCE_SLOTS.map(s => `
+          <td class="py-3.5 px-4 text-center border-r border-emerald-800 text-[#fde047] text-sm">
+            ${slotTotals[s.id]} pers.
+          </td>
+        `).join('')}
+        <td class="py-3.5 px-4 text-center text-emerald-300">—</td>
+      `;
+    }
+
+    window.togglePresence = function(memberId, slotId) {
+      const m = state.members.find(x => x.id === memberId);
+      if (!m) return;
+      if (!m.presence) m.presence = {};
+      m.presence[slotId] = !m.presence[slotId];
+      saveState();
+      renderPresence();
+    };
+
+    window.handleAddMember = function(e) {
+      e.preventDefault();
+      const input = document.getElementById('new-member-name');
+      const name = (input?.value || '').trim();
+      if (!name) return;
+      const colors = ['#166534', '#dc2626', '#d97706', '#0284c7', '#7c3aed', '#059669'];
+      const id = 'm_' + Date.now();
+      const presence = {};
+      PRESENCE_SLOTS.forEach(s => presence[s.id] = true);
+      state.members.push({
+        id,
+        name,
+        avatar: '',
+        color: colors[state.members.length % colors.length],
+        presence
+      });
+      state.gifts[id] = { wishes: [], bought: [] };
+      input.value = '';
+      saveState();
+      renderAll();
+      showToast(`${name} ajouté(e) à la liste !`);
+    };
+
+    window.removeMember = function(memberId) {
+      if (state.members.length <= 1) {
+        showToast('Il faut garder au moins 1 invité !');
+        return;
+      }
+      state.members = state.members.filter(m => m.id !== memberId);
+      delete state.gifts[memberId];
+      saveState();
+      renderAll();
+      showToast('Invité retiré');
+    };
+
+    // -------------------------------------------------------------------------
+    // ONGLET 2 : COULISSES DE LA CANTINE (REPAS)
+    // -------------------------------------------------------------------------
+    function renderChefSelect() {
+      const sel = document.getElementById('dish-chef');
+      if (!sel) return;
+      const current = sel.value;
+      sel.innerHTML = state.members.map(m => `<option value="${escapeHtml(m.name)}">👨‍🍳 ${escapeHtml(m.name)}</option>`).join('') + `<option value="Toute la brigade">👨‍🍳 Toute la brigade</option>`;
+      if (current) sel.value = current;
+    }
+
+    function renderMeals() {
+      const grid = document.getElementById('meals-grid');
+      if (!grid) return;
+
+      grid.innerHTML = MEAL_SLOTS.map(slot => {
+        const dishes = state.dishes.filter(d => d.slot === slot);
+        const isHighlight = slot.includes('24 Soir') || slot.includes('25 Midi');
+
+        return `
+          <div class="tv-card rounded-3xl overflow-hidden flex flex-col">
+            <div class="px-5 py-3.5 flex items-center justify-between ${isHighlight ? 'bg-[#991b1b] text-white' : 'bg-[#14532d] text-white'}">
+              <h3 class="font-editorial text-base font-bold">${escapeHtml(slot)}</h3>
+              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-black/25 text-[#fde047]">
+                ${dishes.length} plat${dishes.length > 1 ? 's' : ''}
+              </span>
+            </div>
+            <div class="p-4 flex-1 space-y-2.5">
+              ${dishes.length === 0 ? `
+                <p class="text-xs text-neutral-400 italic text-center py-6">Aucun plat prévu pour ce créneau.</p>
+              ` : dishes.map(d => {
+                const statusStyle =
+                  d.status === 'Prêt' ? 'bg-emerald-100 text-emerald-900 border-emerald-400' :
+                  d.status === 'Validé' ? 'bg-amber-100 text-amber-900 border-amber-400' :
+                  'bg-neutral-100 text-neutral-700 border-neutral-300';
+                return `
+                  <div class="p-3 rounded-2xl bg-emerald-50/40 border border-emerald-100 flex items-start justify-between gap-2">
+                    <div class="space-y-1 min-w-0">
+                      <div class="text-[11px] font-extrabold text-[#166534]">${escapeHtml(d.category)}</div>
+                      <div class="text-sm font-bold text-neutral-900 break-words">${escapeHtml(d.name)}</div>
+                      <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                        <span class="text-[11px] font-extrabold bg-white border border-emerald-200 text-[#14532d] px-2.5 py-0.5 rounded-full">
+                          👨‍🍳 ${escapeHtml(d.chef)}
+                        </span>
+                        <button type="button" onclick="cycleDishStatus('${escapeHtml(d.id)}')" class="text-[11px] font-extrabold border px-2.5 py-0.5 rounded-full transition cursor-pointer ${statusStyle}">
+                          ${d.status === 'Prêt' ? '✅ Prêt' : d.status === 'Validé' ? '👌 Validé' : '💡 Idée'}
+                        </button>
+                      </div>
+                    </div>
+                    <button type="button" onclick="removeDish('${escapeHtml(d.id)}')" title="Supprimer" class="text-neutral-300 hover:text-[#dc2626] text-xs font-black px-1.5 py-1 cursor-pointer">✕</button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.handleAddDish = function(e) {
+      e.preventDefault();
+      const slot = document.getElementById('dish-slot').value;
+      const category = document.getElementById('dish-cat').value;
+      const nameInput = document.getElementById('dish-name');
+      const chef = document.getElementById('dish-chef').value;
+      const name = (nameInput.value || '').trim();
+      if (!name) return;
+
+      state.dishes.push({
+        id: 'd_' + Date.now(),
+        slot,
+        category,
+        name,
+        chef,
+        status: 'Idée'
+      });
+      nameInput.value = '';
+      saveState();
+      renderMeals();
+      showToast('Plat ajouté au menu ! 🍽️');
+    };
+
+    window.cycleDishStatus = function(dishId) {
+      const order = ['Idée', 'Validé', 'Prêt'];
+      const d = state.dishes.find(x => x.id === dishId);
+      if (!d) return;
+      d.status = order[(order.indexOf(d.status) + 1) % order.length];
+      saveState();
+      renderMeals();
+    };
+
+    window.removeDish = function(dishId) {
+      state.dishes = state.dishes.filter(x => x.id !== dishId);
+      saveState();
+      renderMeals();
+      showToast('Plat retiré');
+    };
+
+    // -------------------------------------------------------------------------
+    // ONGLET 3 : HOTTE TOP-SECRÈTE (CADEAUX ANTI-SPOIL + PHOTOS)
+    // -------------------------------------------------------------------------
+    function renderIdentitySelect() {
+      const sel = document.getElementById('spoiler-identity-select');
+      if (!sel) return;
+      sel.innerHTML = `<option value="">-- Choisir mon prénom --</option>` +
+        state.members.map(m => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)}</option>`).join('');
+      sel.value = viewerIdentity;
+    }
+
+    window.setViewerIdentity = function(id) {
+      viewerIdentity = id;
+      localStorage.setItem('noel_viewer_id', id);
+      unlockedSpoilers.delete(id);
+      renderGifts();
+    };
+
+    window.unlockSpoiler = function(memberId) {
+      if (viewerIdentity && viewerIdentity === memberId) {
+        showToast('🛡️ Bouclier actif : impossible de voir vos propres cadeaux !');
+        return;
+      }
+      unlockedSpoilers.add(memberId);
+      renderGifts();
+    };
+
+    window.lockAllSpoilers = function() {
+      unlockedSpoilers.clear();
+      renderGifts();
+      showToast('🔒 Tous les achats secrets sont reverrouillés');
+    };
+
+    function renderGifts() {
+      const container = document.getElementById('gifts-container');
+      if (!container) return;
+
+      container.innerHTML = state.members.map(m => {
+        const g = state.gifts[m.id] || { wishes: [], bought: [] };
+        const isSelf = viewerIdentity && viewerIdentity === m.id;
+        const isUnlocked = !isSelf && unlockedSpoilers.has(m.id);
+
+        const wishesHtml = g.wishes.length === 0
+          ? `<p class="text-xs text-neutral-400 italic">Aucun souhait inscrit pour le moment.</p>`
+          : g.wishes.map(w => `
+              <div class="p-2.5 rounded-2xl bg-emerald-50/60 border border-emerald-100 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  ${w.photo ? `
+                    <img
+                      src="${escapeHtml(w.photo)}"
+                      alt="Souhait"
+                      onclick="openPhotoModal('${escapeHtml(w.photo)}', 'Souhait de ${escapeHtml(m.name)}')"
+                      class="w-11 h-11 rounded-xl object-cover border border-emerald-300 shrink-0 cursor-zoom-in hover:scale-105 transition"
+                    />
+                  ` : ''}
+                  <span class="text-xs sm:text-sm font-bold text-neutral-800 break-words">${escapeHtml(w.text)}</span>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" onclick="convertWishToBought('${escapeHtml(m.id)}', '${escapeHtml(w.id)}')" title="Marquer comme acheté" class="bg-[#14532d] hover:bg-[#166534] text-white text-[10px] font-extrabold px-2.5 py-1.5 rounded-full transition cursor-pointer">
+                    J’achète !
+                  </button>
+                  <button type="button" onclick="removeWish('${escapeHtml(m.id)}', '${escapeHtml(w.id)}')" title="Supprimer" class="text-neutral-300 hover:text-[#dc2626] text-xs font-black px-1 cursor-pointer">✕</button>
+                </div>
+              </div>
+            `).join('');
+
+        const boughtSectionHtml = isSelf ? `
+          <div class="p-4 rounded-2xl bg-[#0f291c] text-center space-y-1 border-2 border-[#eab308]">
+            <div class="text-lg">🛡️🤐</div>
+            <div class="text-xs font-extrabold text-[#fde047]">Bouclier Anti-Spoil Activé</div>
+            <p class="text-[11px] text-emerald-200">C’est votre fiche : vos cadeaux achetés restent secrets jusqu’au 24 au soir !</p>
+          </div>
+        ` : !isUnlocked ? `
+          <div class="p-4 rounded-2xl bg-amber-50 border-2 border-dashed border-amber-300 text-center space-y-2">
+            <div class="text-xs font-extrabold text-amber-900">
+              🔒 ${g.bought.length} cadeau${g.bought.length > 1 ? 'x' : ''} déjà acheté${g.bought.length > 1 ? 's' : ''} en secret
+            </div>
+            <button type="button" onclick="unlockSpoiler('${escapeHtml(m.id)}')" class="bg-[#0f291c] hover:bg-black text-[#fde047] text-xs font-extrabold px-4 py-1.5 rounded-full transition cursor-pointer">
+              👁️ Révéler les achats pour ${escapeHtml(m.name)}
+            </button>
+          </div>
+        ` : `
+          <div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-black uppercase tracking-wider text-amber-900">✅ Déjà achetés (${g.bought.length})</span>
+              <button type="button" onclick="unlockedSpoilers.delete('${escapeHtml(m.id)}'); renderGifts();" class="text-[11px] font-extrabold text-amber-800 hover:underline cursor-pointer">Masquer</button>
+            </div>
+            <div class="space-y-1.5">
+              ${g.bought.length === 0 ? `<p class="text-xs text-amber-700/70 italic">Rien d’acheté pour l’instant.</p>` : g.bought.map(b => `
+                <div class="bg-white p-2 rounded-xl border border-amber-200 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    ${b.photo ? `
+                      <img
+                        src="${escapeHtml(b.photo)}"
+                        alt="Cadeau"
+                        onclick="openPhotoModal('${escapeHtml(b.photo)}', 'Cadeau pour ${escapeHtml(m.name)}')"
+                        class="w-10 h-10 rounded-lg object-cover border border-amber-300 shrink-0 cursor-zoom-in"
+                      />
+                    ` : ''}
+                    <div class="min-w-0">
+                      <div class="text-xs font-extrabold text-neutral-900 truncate">${escapeHtml(b.item)}</div>
+                      <div class="text-[10px] font-bold text-amber-700">Offert par ${escapeHtml(b.buyer || 'Père Noël')}</div>
+                    </div>
+                  </div>
+                  <button type="button" onclick="removeBought('${escapeHtml(m.id)}', '${escapeHtml(b.id)}')" class="text-neutral-300 hover:text-[#dc2626] text-xs font-black px-1 cursor-pointer">✕</button>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Formulaire ajout cadeau acheté avec photo -->
+            <form onsubmit="handleAddBought(event, '${escapeHtml(m.id)}')" class="pt-2 border-t border-amber-200/80 space-y-1.5">
+              <input type="text" id="bought-item-${escapeHtml(m.id)}" required placeholder="Cadeau déjà acheté..." class="w-full text-xs px-3 py-1.5 rounded-full border border-amber-300 bg-white focus:outline-none" />
+              <div class="flex flex-wrap items-center gap-1.5">
+                <input type="text" id="bought-buyer-${escapeHtml(m.id)}" placeholder="Acheté par..." class="flex-1 min-w-[90px] text-xs px-3 py-1.5 rounded-full border border-amber-300 bg-white focus:outline-none" />
+                <label class="cursor-pointer bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-extrabold px-2.5 py-1.5 rounded-full transition">
+                  📷 Photo
+                  <input type="file" id="bought-file-${escapeHtml(m.id)}" accept="image/*" class="hidden" />
+                </label>
+                <button type="submit" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold px-3 py-1.5 rounded-full cursor-pointer">
+                  + Noter
+                </button>
+              </div>
+              <input type="url" id="bought-url-${escapeHtml(m.id)}" placeholder="Ou lien photo URL (optionnel)..." class="w-full text-[11px] px-3 py-1 rounded-full border border-amber-200 bg-white/80 focus:outline-none" />
+            </form>
+          </div>
+        `;
+
+        return `
+          <div class="tv-card rounded-3xl overflow-hidden flex flex-col">
+            <div class="px-5 py-3.5 bg-[#14532d] text-white flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full overflow-hidden border border-white/50 flex items-center justify-center font-black text-xs" style="background-color: ${escapeHtml(m.color || '#166534')}">
+                  ${m.avatar ? `<img src="${escapeHtml(m.avatar)}" alt="${escapeHtml(m.name)}" class="w-full h-full object-cover" onerror="this.style.display='none'" />` : escapeHtml(m.name.slice(0, 2).toUpperCase())}
+                </div>
+                <h3 class="font-editorial text-lg font-bold">${escapeHtml(m.name)}</h3>
+              </div>
+              <span class="text-[11px] font-extrabold bg-white/15 px-2.5 py-0.5 rounded-full text-[#fde047]">
+                ${g.wishes.length} souhait${g.wishes.length > 1 ? 's' : ''}
+              </span>
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-2.5">
+                <div class="text-[11px] font-black uppercase tracking-wider text-[#14532d]">✨ Liste de souhaits</div>
+                <div class="space-y-1.5">${wishesHtml}</div>
+
+                <!-- Formulaire ajout souhait avec photo -->
+                <form onsubmit="handleAddWish(event, '${escapeHtml(m.id)}')" class="pt-2 space-y-1.5">
+                  <div class="flex items-center gap-1.5">
+                    <input type="text" id="wish-input-${escapeHtml(m.id)}" required placeholder="Ajouter une idée cadeau..." class="flex-1 min-w-0 text-xs px-3 py-2 rounded-full border border-emerald-200 bg-emerald-50/40 focus:outline-none focus:border-[#166534]" />
+                    <label class="cursor-pointer bg-emerald-50 hover:bg-emerald-100 text-[#14532d] border border-emerald-300 text-[11px] font-extrabold px-2.5 py-2 rounded-full shrink-0 transition" title="Joindre une photo">
+                      📷
+                      <input type="file" id="wish-file-${escapeHtml(m.id)}" accept="image/*" class="hidden" />
+                    </label>
+                    <button type="submit" class="bg-[#14532d] hover:bg-[#166534] text-white text-xs font-extrabold px-3 py-2 rounded-full shrink-0 cursor-pointer">+</button>
+                  </div>
+                  <input type="url" id="wish-url-${escapeHtml(m.id)}" placeholder="Lien image URL (optionnel)..." class="w-full text-[11px] px-3 py-1 rounded-full border border-emerald-100 bg-white focus:outline-none" />
+                </form>
+              </div>
+
+              ${boughtSectionHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.handleAddWish = async function(e, memberId) {
+      e.preventDefault();
+      const textInput = document.getElementById(`wish-input-${memberId}`);
+      const fileInput = document.getElementById(`wish-file-${memberId}`);
+      const urlInput = document.getElementById(`wish-url-${memberId}`);
+      const text = (textInput?.value || '').trim();
+      if (!text) return;
+
+      let photo = (urlInput?.value || '').trim();
+      let storagePath = '';
+      if (fileInput?.files && fileInput.files[0]) {
+        showToast('Envoi de la photo...');
+        const uploaded = await uploadImageSmart(fileInput.files[0], 'gifts');
+        photo = uploaded.url;
+        storagePath = uploaded.storagePath;
+      }
+
+      if (!state.gifts[memberId]) state.gifts[memberId] = { wishes: [], bought: [] };
+      state.gifts[memberId].wishes.push({
+        id: 'w_' + Date.now(),
+        text,
+        photo,
+        storagePath
+      });
+      textInput.value = '';
+      if (fileInput) fileInput.value = '';
+      if (urlInput) urlInput.value = '';
+      saveState();
+      renderGifts();
+      showToast('Souhait ajouté à la liste ! 🎁');
+    };
+
+    window.removeWish = function(memberId, wishId) {
+      const g = state.gifts[memberId];
+      if (!g) return;
+      g.wishes = g.wishes.filter(w => w.id !== wishId);
+      saveState();
+      renderGifts();
+    };
+
+    window.convertWishToBought = function(memberId, wishId) {
+      const g = state.gifts[memberId];
+      if (!g) return;
+      const wish = g.wishes.find(w => w.id === wishId);
+      if (!wish) return;
+      const buyerMember = state.members.find(m => m.id === viewerIdentity);
+      g.wishes = g.wishes.filter(w => w.id !== wishId);
+      g.bought.push({
+        id: 'b_' + Date.now(),
+        item: wish.text,
+        buyer: buyerMember ? buyerMember.name : 'Un lutin secret',
+        photo: wish.photo || '',
+        storagePath: wish.storagePath || ''
+      });
+      saveState();
+      renderGifts();
+      showToast('Cadeau réservé en secret ! 🤫');
+    };
+
+    window.handleAddBought = async function(e, memberId) {
+      e.preventDefault();
+      const itemInput = document.getElementById(`bought-item-${memberId}`);
+      const buyerInput = document.getElementById(`bought-buyer-${memberId}`);
+      const fileInput = document.getElementById(`bought-file-${memberId}`);
+      const urlInput = document.getElementById(`bought-url-${memberId}`);
+      const item = (itemInput?.value || '').trim();
+      if (!item) return;
+
+      const buyerMember = state.members.find(m => m.id === viewerIdentity);
+      const buyer = (buyerInput?.value || '').trim() || (buyerMember ? buyerMember.name : 'Lutin secret');
+
+      let photo = (urlInput?.value || '').trim();
+      let storagePath = '';
+      if (fileInput?.files && fileInput.files[0]) {
+        showToast('Envoi de la photo...');
+        const uploaded = await uploadImageSmart(fileInput.files[0], 'gifts');
+        photo = uploaded.url;
+        storagePath = uploaded.storagePath;
+      }
+
+      if (!state.gifts[memberId]) state.gifts[memberId] = { wishes: [], bought: [] };
+      state.gifts[memberId].bought.push({
+        id: 'b_' + Date.now(),
+        item,
+        buyer,
+        photo,
+        storagePath
+      });
+      itemInput.value = '';
+      if (buyerInput) buyerInput.value = '';
+      if (fileInput) fileInput.value = '';
+      if (urlInput) urlInput.value = '';
+      saveState();
+      renderGifts();
+      showToast('Achat secret enregistré ! ✅');
+    };
+
+    window.removeBought = function(memberId, boughtId) {
+      const g = state.gifts[memberId];
+      if (!g) return;
+      g.bought = g.bought.filter(b => b.id !== boughtId);
+      saveState();
+      renderGifts();
+    };
+
+    // -------------------------------------------------------------------------
+    // ONGLET 4 : ALBUM SOUVENIRS & TÉLÉCHARGEMENT
+    // -------------------------------------------------------------------------
+    function renderAlbum() {
+      const grid = document.getElementById('album-grid');
+      if (!grid) return;
+
+      if (state.photos.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-neutral-400 font-bold">Aucune photo dans l’album pour le moment.</div>`;
+        return;
+      }
+
+      grid.innerHTML = state.photos.map((p, idx) => `
+        <article class="bg-white rounded-3xl p-3.5 pb-4 shadow-md border border-emerald-200 flex flex-col justify-between transition hover:-translate-y-1">
+          <div class="relative rounded-2xl overflow-hidden bg-emerald-950 aspect-[4/3] group">
+            <img
+              src="${escapeHtml(p.src)}"
+              alt="${escapeHtml(p.title)}"
+              onclick="openPhotoModal('${escapeHtml(p.src)}', '${escapeHtml(p.title)}')"
+              onerror="this.src='https://placehold.co/600x450/14532d/fde047?text=Noel+2026+Tickette'"
+              class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition duration-300"
+            />
+            <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
+              <button
+                type="button"
+                onclick="downloadPhoto('${escapeHtml(p.src)}', '${escapeHtml(p.title)}')"
+                title="Télécharger cette photo"
+                class="bg-black/70 hover:bg-[#14532d] text-white text-xs font-extrabold px-2.5 py-1.5 rounded-full backdrop-blur-xs shadow transition cursor-pointer"
+              >
+                ⬇️
+              </button>
+              <button
+                type="button"
+                onclick="removePhoto('${escapeHtml(p.id)}')"
+                title="Retirer de l’album"
+                class="bg-black/70 hover:bg-[#dc2626] text-white text-xs font-black w-7 h-7 rounded-full backdrop-blur-xs shadow transition cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-3 px-1 flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <h3 class="font-editorial text-base font-bold text-[#14532d] truncate">${escapeHtml(p.title)}</h3>
+              <p class="text-xs text-neutral-600 font-semibold line-clamp-2">${escapeHtml(p.caption || 'Souvenir chez Tickette')}</p>
+            </div>
+            <button
+              type="button"
+              onclick="downloadPhoto('${escapeHtml(p.src)}', '${escapeHtml(p.title)}')"
+              class="shrink-0 bg-emerald-50 hover:bg-emerald-100 text-[#14532d] border border-emerald-200 text-[11px] font-extrabold px-3 py-1.5 rounded-full transition cursor-pointer"
+            >
+              ⬇️ Sauver
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    window.handleAddPhotoForm = async function(e) {
+      e.preventDefault();
+      const titleInput = document.getElementById('photo-title-input');
+      const captionInput = document.getElementById('photo-caption-input');
+      const fileInput = document.getElementById('photo-file-input');
+      const urlInput = document.getElementById('photo-url-input');
+
+      const title = (titleInput?.value || '').trim() || 'Souvenir de Noël';
+      const caption = (captionInput?.value || '').trim();
+      let src = (urlInput?.value || '').trim();
+      let storagePath = '';
+
+      if (fileInput?.files && fileInput.files[0]) {
+        showToast('Téléversement HD en cours...');
+        const uploaded = await uploadImageSmart(fileInput.files[0], 'album');
+        src = uploaded.url;
+        storagePath = uploaded.storagePath;
+      }
+
+      if (!src) {
+        showToast('Choisissez un fichier photo ou collez un lien image !');
+        return;
+      }
+
+      state.photos.unshift({
+        id: 'p_' + Date.now(),
+        src,
+        storagePath,
+        title,
+        caption
+      });
+
+      titleInput.value = '';
+      captionInput.value = '';
+      if (fileInput) fileInput.value = '';
+      if (urlInput) urlInput.value = '';
+      saveState();
+      renderAlbum();
+      showToast('Photo publiée dans l’album ! 📸');
+    };
+
+    window.removePhoto = async function(photoId) {
+      const target = state.photos.find(p => p.id === photoId);
+      if (target && target.storagePath && storage) {
+        try {
+          await deleteObject(sRef(storage, target.storagePath));
+        } catch (e) {}
+      }
+      state.photos = state.photos.filter(p => p.id !== photoId);
+      saveState();
+      renderAlbum();
+      showToast('Photo retirée de l’album');
+    };
+
+    window.downloadPhoto = async function(src, title) {
+      if (!src) return;
+      const slug = (title || 'souvenir-noel-tickette')
+        .toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || 'photo-noel';
+      const filename = `${slug}.jpg`;
+
+      try {
+        const res = await fetch(src);
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+        showToast('Téléchargement lancé ! ⬇️');
+      } catch (e) {
+        const a = document.createElement('a');
+        a.href = src;
+        a.download = filename;
+        a.target = '_blank';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+    };
+
+    // -------------------------------------------------------------------------
+    // MODALES (VISIONNEUSE & SAUVEGARDE JSON)
+    // -------------------------------------------------------------------------
+    window.openPhotoModal = function(src, title) {
+      currentModalPhoto = { src, title };
+      const modal = document.getElementById('modal-gift-photo');
+      const img = document.getElementById('modal-gift-photo-img');
+      const titleEl = document.getElementById('modal-gift-photo-title');
+      if (img) img.src = src;
+      if (titleEl) titleEl.textContent = title || 'Aperçu photo';
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    };
+
+    window.downloadCurrentModalPhoto = function() {
+      if (currentModalPhoto.src) {
+        downloadPhoto(currentModalPhoto.src, currentModalPhoto.title);
+      }
+    };
+
+    window.openDataModal = function() {
+      const modal = document.getElementById('modal-data');
+      const ta = document.getElementById('export-textarea');
+      if (ta) ta.value = JSON.stringify(state, null, 2);
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    };
+
+    window.closeModal = function(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    };
+
+    window.copyExportCode = function() {
+      const ta = document.getElementById('export-textarea');
+      if (!ta) return;
+      ta.select();
+      document.execCommand('copy');
+      showToast('Sauvegarde copiée dans le presse-papiers ! 📋');
+    };
+
+    window.importExportCode = function() {
+      const ta = document.getElementById('export-textarea');
+      if (!ta) return;
+      try {
+        const parsed = JSON.parse(ta.value);
+        state = sanitizeState(parsed);
+        saveState();
+        renderAll();
+        closeModal('modal-data');
+        showToast('Données restaurées avec succès ! ✅');
+      } catch (e) {
+        showToast('Format JSON invalide ❌');
+      }
+    };
+
+    window.resetDemoData = function() {
+      state = sanitizeState(JSON.parse(JSON.stringify(DEFAULT_STATE)));
+      saveState();
+      renderAll();
+      closeModal('modal-data');
+      showToast('Données initiales restaurées 🎄');
+    };
+
+    // -------------------------------------------------------------------------
+    // INITIALISATION GLOBALE
+    // -------------------------------------------------------------------------
+    function renderAll() {
+      renderPresence();
+      renderChefSelect();
+      renderMeals();
+      renderIdentitySelect();
+      renderGifts();
+      renderAlbum();
+    }
+
+    checkAuthGate();
+    initCountdown();
+    renderAll();
+    initFirebaseSync();
+  </script>
+</body>
+</html>
